@@ -33,6 +33,7 @@ h1 em{font-style:normal;color:var(--hi)}
 /* ---------- Pantalla de elegir juego ---------- */
 #picker{max-width:680px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) max(4vw,14px) 40px}
 .phead{text-align:center;margin-bottom:24px}
+.pfoot{text-align:center;margin-top:32px;font:600 13px/1.4 Nunito,sans-serif;opacity:.7}
 .phead h1{font:800 clamp(36px,10vw,56px)/1.05 Fraunces,Georgia,serif}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .tile{position:relative;display:flex;gap:14px;align-items:center;text-align:start;border:0;border-radius:18px;padding:18px;min-height:110px;cursor:pointer;overflow:hidden;
@@ -43,7 +44,7 @@ h1 em{font-style:normal;color:var(--hi)}
 .tile span{display:block;font:600 14px/1.35 Nunito,sans-serif;opacity:.9;margin-top:4px}
 .tile .cont{position:absolute;top:10px;right:12px;font:800 11px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(0,0,0,.25);padding:3px 8px;border-radius:99px}
 .t-calle{--t:#e8432e;--tHi:#ffd23f;--tFont:400 22px Bungee,sans-serif}
-.t-navidad{--t:#0f2e23;--tHi:#d9ac4f;--tFont:italic 700 25px Fraunces,serif}
+.t-navidad{--t:radial-gradient(circle,rgba(255,255,255,.55) 0 1.4px,transparent 2px) 0 0/34px 30px,radial-gradient(circle,rgba(255,255,255,.3) 0 1px,transparent 1.6px) 17px 15px/34px 30px,#0f2e23;--tHi:#d9ac4f;--tFont:italic 700 25px Fraunces,serif}
 .t-coche{--t:#0f7a43;--tHi:#f5c400;--tFont:900 23px Overpass,sans-serif;box-shadow:inset 0 0 0 3px #0f7a43,inset 0 0 0 5px #fff,0 6px 0 rgba(0,0,0,.25)!important}
 .t-playa{--t:linear-gradient(180deg,#10b3c9,#0b8fa8 84%,#f2d9a0 84%);--tHi:#ffd166;--tFont:700 24px Fredoka,sans-serif}
 
@@ -51,7 +52,7 @@ h1 em{font-style:normal;color:var(--hi)}
 .deco{padding-top:env(safe-area-inset-top)}
 .deco svg{display:none;width:100%}
 [data-mode=calle] .d-calle{display:block;height:56px;order:2}
-[data-mode=navidad] .d-navidad{display:block;height:40px}
+[data-mode=navidad] .d-navidad{display:block;height:84px;margin-bottom:-30px}
 [data-mode=coche] .d-coche{display:block;height:22px}
 [data-mode=playa] .d-playa{display:block;height:34px}
 [data-mode=calle] .deco{display:flex;flex-direction:column}
@@ -159,7 +160,6 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 [data-mode=navidad] .chead .who,[data-mode=navidad] .win-card h2{font-style:italic;font-weight:700}
 [data-mode=navidad] .chead .who{font-size:22px}
 [data-mode=navidad] .cell{border-width:1px;font-weight:700}
-[data-mode=navidad] .cell .stamp{box-shadow:inset 0 0 0 3px rgba(140,22,32,.35)}
 [data-mode=navidad] .cell.free{background:var(--accent);border-color:#8c1620;color:#fff}
 [data-mode=navidad] .cell.free svg{color:var(--hi)}
 [data-mode=navidad] .cell.free .t,[data-mode=navidad] .toast{font-style:italic;font-weight:700}
@@ -195,4 +195,25 @@ body[data-mode=playa]{background:linear-gradient(180deg,#10b3c9 0,#0b8fa8 340px,
 [data-mode=playa] .seg,[data-mode=playa] .btn,[data-mode=playa] .back,[data-mode=playa] .seg button{border-radius:999px}
 [data-mode=playa] .panel h2{color:#07728a}
 
+/* Navidad más festiva: guirnalda arriba (en el HTML), nieve cayendo, acebo en las esquinas del cartón y del menú */
+[data-mode=navidad] #game{position:relative;z-index:1}
+[data-mode=navidad] body::before,body[data-mode=navidad]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(circle,rgba(255,255,255,.8) 0 2px,transparent 3px) 0 0/140px 140px,
+  radial-gradient(circle,rgba(255,255,255,.55) 0 1.5px,transparent 2.5px) 60px 40px/220px 220px,
+  radial-gradient(circle,rgba(255,255,255,.9) 0 2.6px,transparent 3.6px) 120px 90px/300px 300px;
+ animation:snow 14s linear infinite}
+@keyframes snow{to{background-position:0 280px,60px 260px,120px 390px}}
+[data-mode=navidad] .card::after{content:"";position:absolute;inset:-12px -8px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='%231d7a48' stroke='%230b3d26' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M30 22L24 15 20 19 14 12 10 17 2 14 6 22 2 30 10 27 14 32 20 25 24 29Z'/%3E%3Cpath d='M30 22L36 15 40 19 46 12 50 17 58 14 54 22 58 30 50 27 46 32 40 25 36 29Z'/%3E%3C/g%3E%3Cg fill='%23c4212b' stroke='%237d1219' stroke-width='.8'%3E%3Ccircle cx='26' cy='25' r='4'/%3E%3Ccircle cx='34' cy='25' r='4'/%3E%3Ccircle cx='30' cy='19' r='4'/%3E%3C/g%3E%3Ccircle cx='29' cy='17.5' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") left top/64px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='%231d7a48' stroke='%230b3d26' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M30 22L24 15 20 19 14 12 10 17 2 14 6 22 2 30 10 27 14 32 20 25 24 29Z'/%3E%3Cpath d='M30 22L36 15 40 19 46 12 50 17 58 14 54 22 58 30 50 27 46 32 40 25 36 29Z'/%3E%3C/g%3E%3Cg fill='%23c4212b' stroke='%237d1219' stroke-width='.8'%3E%3Ccircle cx='26' cy='25' r='4'/%3E%3Ccircle cx='34' cy='25' r='4'/%3E%3Ccircle cx='30' cy='19' r='4'/%3E%3C/g%3E%3Ccircle cx='29' cy='17.5' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") right bottom/64px no-repeat}
+[data-mode=navidad] .panel{position:relative}
+[data-mode=navidad] .panel::after{content:"";position:absolute;right:-8px;top:-14px;width:46px;height:31px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='%231d7a48' stroke='%230b3d26' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M30 22L24 15 20 19 14 12 10 17 2 14 6 22 2 30 10 27 14 32 20 25 24 29Z'/%3E%3Cpath d='M30 22L36 15 40 19 46 12 50 17 58 14 54 22 58 30 50 27 46 32 40 25 36 29Z'/%3E%3C/g%3E%3Cg fill='%23c4212b' stroke='%237d1219' stroke-width='.8'%3E%3Ccircle cx='26' cy='25' r='4'/%3E%3Ccircle cx='34' cy='25' r='4'/%3E%3Ccircle cx='30' cy='19' r='4'/%3E%3C/g%3E%3Ccircle cx='29' cy='17.5' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat}
+.t-navidad::after{content:"";position:absolute;right:6px;bottom:4px;width:52px;height:35px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='%231d7a48' stroke='%230b3d26' stroke-width='1' stroke-linejoin='round'%3E%3Cpath d='M30 22L24 15 20 19 14 12 10 17 2 14 6 22 2 30 10 27 14 32 20 25 24 29Z'/%3E%3Cpath d='M30 22L36 15 40 19 46 12 50 17 58 14 54 22 58 30 50 27 46 32 40 25 36 29Z'/%3E%3C/g%3E%3Cg fill='%23c4212b' stroke='%237d1219' stroke-width='.8'%3E%3Ccircle cx='26' cy='25' r='4'/%3E%3Ccircle cx='34' cy='25' r='4'/%3E%3Ccircle cx='30' cy='19' r='4'/%3E%3C/g%3E%3Ccircle cx='29' cy='17.5' r='1.2' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") center/contain no-repeat}
+.t-navidad::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;
+ background:radial-gradient(ellipse 4px 6px at 50% 9px,#e5484d 90%,transparent) 0 0/44px 14px,radial-gradient(ellipse 4px 6px at 50% 9px,#f5c542 90%,transparent) 22px 0/44px 14px;
+ border-top:2px solid #073220}
+/* Sello de tachar: cada juego tacha con una forma suya, distinta de su icono (calle: chincheta de mapa, Navidad: abeto, coche: volante, playa: estrella de mar) */
+[data-mode=calle] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 3C29 3 15 18 15 38c0 27 35 59 35 59s35-32 35-59C85 18 71 3 50 3zm0 50a15 15 0 1 1 0-30 15 15 0 0 1 0 30z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 3C29 3 15 18 15 38c0 27 35 59 35 59s35-32 35-59C85 18 71 3 50 3zm0 50a15 15 0 1 1 0-30 15 15 0 0 1 0 30z'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-mode=navidad] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2L23 36h12L14 62h15L7 88h37v10h12V88h37L71 62h15L65 36h12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2L23 36h12L14 62h15L7 88h37v10h12V88h37L71 62h15L65 36h12z'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-mode=coche] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4a46 46 0 1 0 0 92a46 46 0 1 0 0-92zm0 12a34 34 0 1 1 0 68a34 34 0 1 1 0-68z'/%3E%3Crect x='14' y='43' width='72' height='13' rx='5'/%3E%3Crect x='43.5' y='50' width='13' height='36'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4a46 46 0 1 0 0 92a46 46 0 1 0 0-92zm0 12a34 34 0 1 1 0 68a34 34 0 1 1 0-68z'/%3E%3Crect x='14' y='43' width='72' height='13' rx='5'/%3E%3Crect x='43.5' y='50' width='13' height='36'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-mode=playa] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50%2C12 60.6%2C37.4 88%2C39.6 67.1%2C57.6 73.5%2C84.4 50%2C70 26.5%2C84.4 32.9%2C57.6 12%2C39.6 39.4%2C37.4' stroke='black' stroke-width='13' stroke-linejoin='round'/%3E%3Cg fill='white'%3E%3Ccircle cx='50' cy='30' r='2.6'/%3E%3Ccircle cx='70' cy='46' r='2.6'/%3E%3Ccircle cx='62' cy='70' r='2.6'/%3E%3Ccircle cx='38' cy='70' r='2.6'/%3E%3Ccircle cx='30' cy='46' r='2.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50%2C12 60.6%2C37.4 88%2C39.6 67.1%2C57.6 73.5%2C84.4 50%2C70 26.5%2C84.4 32.9%2C57.6 12%2C39.6 39.4%2C37.4' stroke='black' stroke-width='13' stroke-linejoin='round'/%3E%3Cg fill='white'%3E%3Ccircle cx='50' cy='30' r='2.6'/%3E%3Ccircle cx='70' cy='46' r='2.6'/%3E%3Ccircle cx='62' cy='70' r='2.6'/%3E%3Ccircle cx='38' cy='70' r='2.6'/%3E%3Ccircle cx='30' cy='46' r='2.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

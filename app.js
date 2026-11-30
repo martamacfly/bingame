@@ -53,7 +53,8 @@ function linesDone(){
  L.push([...Array(n)].map((_,j)=>j*n+j));L.push([...Array(n)].map((_,j)=>j*n+(n-1-j)));
  return L.filter(l=>l.every(k=>m[k]));
 }
-const cat=k=>k==='mio'?MIO:(M.cats[k]||MIO);
+// Las casillas propias llevan el icono del juego (sombrilla en la playa, campana en Navidad…).
+const cat=k=>k==='mio'?[M.icon||MIO[0],MIO[1]]:(M.cats[k]||MIO);
 function render(){
  const n=S.size;
  grid.className='grid g'+n;grid.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
