@@ -31,9 +31,9 @@ h1 em{font-style:normal;color:var(--hi)}
 .sub b{color:var(--hi)}
 
 /* ---------- Pantalla de elegir juego ---------- */
-#picker{max-width:680px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) max(4vw,14px) 40px}
+#picker{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;max-width:680px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) max(4vw,14px) 40px}
 .phead{text-align:center;margin-bottom:24px}
-.pfoot{text-align:center;margin-top:32px;font:600 13px/1.4 Nunito,sans-serif;opacity:.7}
+.pfoot{text-align:center;margin-top:auto;padding-top:32px;font:600 13px/1.4 Nunito,sans-serif;opacity:.7}
 .pfoot a{color:var(--hi);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .phead h1{font:800 clamp(36px,10vw,56px)/1.05 Fraunces,Georgia,serif}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
