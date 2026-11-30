@@ -1,6 +1,6 @@
 // Service worker: guarda la app para que funcione sin conexión.
 // Si cambias algún archivo, sube el número de versión para que los móviles lo actualicen.
-const CACHE = 'bingo-v11';
+const CACHE = 'bingo-v12';
 const ASSETS = [
   './',
   'index.html',
