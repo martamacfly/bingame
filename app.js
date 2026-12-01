@@ -203,6 +203,17 @@ $('link').onclick=async()=>{
  try{await navigator.clipboard.writeText(url);$('msg').textContent='Enlace copiado. Mándaselo a quien juegue contigo.'}
  catch(e){$('msg').textContent='Copia este enlace: '+url}
 };
+// QR del enlace de la partida, para escanearlo con el móvil en la mesa o en una pantalla
+$('qrBtn').onclick=()=>{
+ const url=shareUrl();
+ $('qrBox').innerHTML=QR.svg(url,{dark:'#111',label:'Código QR para unirse a la partida'});
+ $('qrP').textContent=S.type==='mine'?'Con la cámara del móvil, entra en esta partida con vuestras casillas.':'Con la cámara del móvil, entra en esta misma partida.';
+ $('qrCode').textContent=S.code+'-'+S.size;
+ $('qrOv').classList.add('show');$('qrClose').focus();
+};
+$('qrClose').onclick=()=>{$('qrOv').classList.remove('show');$('qrBtn').focus()};
+$('qrOv').addEventListener('click',e=>{if(e.target===e.currentTarget)$('qrClose').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('qrOv').classList.contains('show'))$('qrClose').click()});
 function fromLink(){
  if(!location.hash)return false;
  const p=new URLSearchParams(location.hash.slice(1));

@@ -181,7 +181,7 @@
     <button class="btn" id="nameBtn">Dame mi cartón</button>
    </div>
    <div class="tablecode"><span>Código de la partida</span><b id="code">----</b></div>
-   <div class="row"><button class="btn" id="link">Compartir enlace</button><button class="btn ghost" id="copy">Copiar código</button></div>
+   <div class="row"><button class="btn" id="link">Compartir enlace</button><button class="btn ghost" id="qrBtn">Mostrar QR</button><button class="btn ghost" id="copy">Copiar código</button></div>
    <div class="row" style="margin-top:12px">
     <input id="join" class="up" maxlength="6" placeholder="Código, p. ej. KQ7M-4" aria-label="Código de partida" autocomplete="off">
     <button class="btn ghost" id="joinBtn">Unirme</button>
@@ -208,6 +208,15 @@
 </div>
 
 <div class="toast" id="toast" role="status">¡Línea!</div>
+<div class="win-ov" id="qrOv" role="dialog" aria-modal="true" aria-labelledby="qrT">
+ <div class="win-card qr-card">
+  <h2 id="qrT">Escanea y juega</h2>
+  <p id="qrP"></p>
+  <div class="qr-box" id="qrBox"></div>
+  <p class="qr-code">Partida <b id="qrCode"></b></p>
+  <button class="btn" id="qrClose">Cerrar</button>
+ </div>
+</div>
 <div class="win-ov" id="winOv" role="dialog" aria-modal="true" aria-labelledby="winT">
  <div class="win-card">
   <svg class="win-star" aria-hidden="true"><use href="#i-star"/></svg>
@@ -222,6 +231,7 @@
 <canvas id="fx"></canvas>
 
 <!-- Al cambiar app.js, modes.js o styles.css, sube el ?v= aquí y la versión en sw.js -->
+<script src="qr.js?v=6"></script>
 <script src="modes.js?v=6"></script>
 <script src="app.js?v=6"></script>
 </body>
