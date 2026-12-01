@@ -3,6 +3,8 @@ const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MIO=['mio','#4d7c0f'];
 // Si falta algún elemento (p. ej. el navegador aún tiene un index.html de otra versión),
 // usamos uno de mentira en vez de romper el juego entero.
+// Estadísticas anónimas (stats.js); si no está cargado, no hace nada
+const stat=(e,p)=>{try{window.stat&&window.stat(e,p)}catch(_){}};
 const $=id=>document.getElementById(id)||document.createElement('textarea');
 const grid=$('grid');
 
@@ -44,6 +46,7 @@ function build(code,size){
 function newCode(){let s='';for(let i=0;i<4;i++)s+=ALPH[Math.floor(Math.random()*ALPH.length)];return s}
 function startGame(code,size){
  S.size=size;S.code=code;S.cells=build(code,size);
+ stat('partida_empezada',{juego:P.mode,tamano:size+'x'+size,tipo:S.type==='mine'?'personalizado':'de serie',con_nombre:!!P.name});
  S.marks=S.cells.map(c=>c.c==='free');S.start=Date.now();S.lines=0;S.lineSung=false;S.bingo=false;S.end=0;
  save();render();
 }
@@ -98,6 +101,7 @@ function showPicker(){
 function enter(mode,push){
  if(!MODES[mode])return showPicker();
  P.mode=mode;M=MODES[mode];
+ stat('juego_elegido',{juego:mode});
  S=P.games[mode]=Object.assign(fresh(),P.games[mode]||{});
  document.body.dataset.mode=mode;$('picker').hidden=true;$('game').hidden=false;
  document.title=M.name;setTheme(M.theme);
@@ -126,10 +130,10 @@ grid.addEventListener('click',e=>{
  const before=S.lines,now=linesDone().length;S.lines=now;
  if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.isActive)try{navigator.vibrate(S.marks[i]?25:10)}catch(_){}
  const all=S.marks.every(Boolean);
- if(all&&!S.bingo){S.bingo=true;S.end=Date.now();save();render();showWin();return}
+ if(all&&!S.bingo){S.bingo=true;S.end=Date.now();stat('bingo',{juego:P.mode,tamano:S.size+'x'+S.size,tipo:S.type==='mine'?'personalizado':'de serie',minutos:Math.round((S.end-S.start)/60000)});save();render();showWin();return}
  if(!all&&S.bingo){S.bingo=false;S.end=0}
  // La línea se canta una sola vez por cartón: la primera. Después, solo queda el bingo.
- if(now>before&&!S.lineSung){S.lineSung=true;toast('¡Línea!')}
+ if(now>before&&!S.lineSung){S.lineSung=true;toast('¡Línea!');stat('linea',{juego:P.mode,tamano:S.size+'x'+S.size})}
  save();render();
 });
 function showWin(){
@@ -173,6 +177,7 @@ function customInfo(){
 }
 $('makeCustom').onclick=()=>{
  if(!customList().length){$('customMsg').textContent='Escribe al menos una casilla.';$('custom').focus();return}
+ stat('carton_personalizado',{juego:P.mode,casillas:customList().length});
  setType('mine');$('customMsg').textContent='¡Cartón creado! Si jugáis juntos, comparte el enlace para que los demás tengan tus casillas.';
  document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'});
 };
@@ -199,8 +204,8 @@ function shareUrl(){
 }
 $('link').onclick=async()=>{
  const url=shareUrl();
- if(navigator.share){try{await navigator.share({title:M.name,text:'¡Juega conmigo! Abre el enlace y tendrás tu cartón.',url});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);$('msg').textContent='Enlace copiado. Mándaselo a quien juegue contigo.'}
+ if(navigator.share){try{await navigator.share({title:M.name,text:'¡Juega conmigo! Abre el enlace y tendrás tu cartón.',url});stat('enlace_compartido',{juego:P.mode,como:'menu del movil'});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);$('msg').textContent='Enlace copiado. Mándaselo a quien juegue contigo.';stat('enlace_compartido',{juego:P.mode,como:'copiado'})}
  catch(e){$('msg').textContent='Copia este enlace: '+url}
 };
 // QR del enlace de la partida, para escanearlo con el móvil en la mesa o en una pantalla
@@ -210,6 +215,7 @@ $('qrBtn').onclick=()=>{
  $('qrP').textContent=S.type==='mine'?'Con la cámara del móvil, entra en esta partida con vuestras casillas.':'Con la cámara del móvil, entra en esta misma partida.';
  $('qrCode').textContent=S.code+'-'+S.size;
  $('qrOv').classList.add('show');$('qrClose').focus();
+ stat('qr_mostrado',{juego:P.mode});
 };
 $('qrClose').onclick=()=>{$('qrOv').classList.remove('show');$('qrBtn').focus()};
 $('qrOv').addEventListener('click',e=>{if(e.target===e.currentTarget)$('qrClose').click()});
@@ -222,6 +228,7 @@ function fromLink(){
  history.replaceState(null,'',location.pathname+location.search);
  if(!j){if(p.get('m')&&MODES[p.get('m')]){enter(mode,true);return true}return false}
  enter(mode,true);
+ stat('entrada_por_enlace',{juego:mode,personalizado:!!p.get('c')});
  const c=p.get('c');
  if(c){try{S.custom=b64d(c);S.type='mine'}catch(e){S.type='serie'}}else S.type='serie';
  $('custom').value=S.custom;
@@ -241,6 +248,7 @@ $('joinBtn').onclick=()=>{
  const m=v.match(/^([A-Z0-9]{4})-?([345])?$/);
  if(!m){$('msg').textContent='Ese código no vale. Tiene que ser como KQ7M-4.';return}
  S.type='serie';startGame(m[1],m[2]?+m[2]:S.size);$('join').value='';
+ stat('unirse_con_codigo',{juego:P.mode});
  $('msg').textContent='¡Dentro de la partida '+S.code+'-'+S.size+'!';
 };
 $('custom').addEventListener('input',e=>{
