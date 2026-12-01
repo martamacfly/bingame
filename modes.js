@@ -81,6 +81,29 @@ coche:{
  raro:['Algo atado en el techo de un coche','Persona haciendo autostop','Animal en el arcén','Coche lleno de pegatinas','Alguien saluda desde otro coche','Coche con un muñeco en la ventana']
  }
 },
+aeropuerto:{
+ name:'Bingo del aeropuerto',short:'En el aeropuerto',icon:'avion',blurb:'Colas, maletas y aplausos al aterrizar',
+ kicker:'Puerta de embarque',title:'Bingo del <em>aeropuerto</em>',
+ sub:'Desde la cola de facturación hasta el aterrizaje, tacha lo que veas y oigas. Quien cante bingo primero <b>elige ventanilla</b> en el próximo vuelo.',
+ theme:'#121826',fx:'confetti',fxColors:['#ffc72c','#ffffff','#5aa9ff','#ff6b6b','#1d4ed8'],
+ free:'¡A volar!',
+ play:'Jugar en la puerta de embarque',
+ playText:'Pasa el enlace a quien viaje contigo. Sin nombre, tenéis el mismo cartón y gana quien esté más atento. Si cada uno pone su nombre, cada uno tendrá un cartón distinto. Una vez abierto, funciona también en modo avión.',
+ customTitle:'Casillas de vuestro viaje',
+ customText:'Cada viaje tiene lo suyo: el destino, la aerolínea, quien siempre llega con el tiempo justo… Escribidlo aquí, una casilla por línea.',
+ customPh:'Mamá pregunta tres veces por los pasaportes\nAlguien compra un imán en el duty free\nEl vuelo sale por la puerta más lejana',
+ rules:['Elige tamaño: 3×3 para un vuelo corto, 5×5 para una escala larga.','Toca una casilla cuando la veas o la oigas en el aeropuerto o en el avión. Si te equivocas, tócala otra vez.','Fila, columna o diagonal completa: ¡línea!','Cartón completo: ¡BINGO! Quien lo cante primero elige ventanilla en el próximo vuelo.'],
+ win:'En el próximo vuelo, la ventanilla es tuya.',
+ cats:{seguridad:['escudo','#0f766e'],equipaje:['maleta','#9a5b1e'],esperas:['reloj','#be123c'],gente:['gente','#7c3aed'],aire:['cielo','#2563eb'],frases:['dice','#c2410c']},
+ items:{
+ seguridad:['Alguien pita en el arco de seguridad','Botella de agua confiscada','Alguien se descalza en el control','Bandeja llena de cosas','Portátil fuera de la mochila','Líquidos en bolsita','Alguien se olvidó las llaves en el bolsillo','Registro de mochila','Cola de seguridad interminable','Alguien vuelve a pasar por el arco','Cinturón en la bandeja'],
+ equipaje:['Maleta que pesa demasiado','Alguien pasa cosas de una maleta a otra en el suelo','Maleta igual que la tuya','Maleta con cinta de colores','Cinta de equipaje que no arranca','Tu maleta sale la última','Maleta que no cabe en el compartimento','Bolsa de mano que es una maleta','Alguien con tres capas de ropa para no facturar','Funda de guitarra o tabla de surf','Carrito de equipaje rebelde','Maleta envuelta en plástico'],
+ esperas:['Vuelo retrasado','Cambio de puerta de embarque','Cola para embarcar antes de que llamen','Alguien corriendo por la terminal','Alguien durmiendo en el suelo','Gente rodeando el único enchufe','Alguien mira la pantalla de salidas mil veces','Café carísimo','Bocadillo a precio de oro','Alguien probando perfumes en el duty free','El wifi del aeropuerto no va','Videollamada a gritos'],
+ gente:['Despedida con lágrimas','Reencuentro con cartel de bienvenida','Chófer con un cartel y un nombre','Grupo de despedida de soltero','Almohada de viaje al cuello','Gafas de sol dentro de la terminal','Tripulación desfilando con sus maletas','Niño subido a una maleta con ruedas','Alguien con sombrero de su viaje','Alguien en pijama','Mascota en transportín'],
+ aire:['Aplauso al aterrizar','Alguien se levanta antes de que se apague la señal','Turbulencias','Bebé llorando','Patada en el respaldo','Pelea por el reposabrazos','Alguien reclina el asiento a tope','El carrito de bebidas bloquea el pasillo','Alguien se duerme antes de despegar','Nubes por la ventanilla','Se taponan los oídos','Cola para el baño del avión'],
+ frases:['«Último aviso para el pasajero…»','«¿Es esta nuestra puerta?»','«Embarcamos por la parte trasera»','«Pongan sus dispositivos en modo avión»','«¿Llevas los pasaportes?»','«¿Ventanilla o pasillo?»','«Les habla el comandante»','«Bienvenidos a…»','«No me cabe la maleta»','«¿Cuánto falta para embarcar?»','«Vamos con un poco de retraso»','«Tripulación, puertas en automático»']
+ }
+},
 playa:{
  name:'Bingo de la playa',short:'En la playa',icon:'sombrilla',blurb:'Sombrillas, chanclas y cocos fresquitos',
  kicker:'Día de playa',title:'Bingo de la <em>playa</em>',

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo del aeropuerto</title>
+<meta name="description" content="Desde la cola de facturación hasta el aterrizaje, tacha lo que veas y oigas. Quien cante bingo primero elige ventanilla en el próximo vuelo.">
+<!-- Vista previa al compartir el enlace (WhatsApp, Telegram, redes…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bingo">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Bingo del aeropuerto">
+<meta property="og:description" content="Desde la cola de facturación hasta el aterrizaje, tacha lo que veas y oigas. Quien cante bingo primero elige ventanilla en el próximo vuelo.">
+<meta property="og:url" content="https://martamacfly.github.io/bingame/aeropuerto/">
+<meta property="og:image" content="https://martamacfly.github.io/bingame/og/aeropuerto.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bingo del aeropuerto: un cartón con casillas para tachar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Esta página existe para que el enlace compartido tenga su propia vista previa.
+     Lleva a la app principal con este juego, conservando la partida del enlace. -->
+<script>
+(function(){
+  var p=new URLSearchParams(location.hash.slice(1));
+  p.set('m','aeropuerto');
+  location.replace('../#'+p.toString());
+})();
+</script>
+</head>
+<body style="background:#121826;color:#fff;font:16px system-ui;text-align:center;padding:40px">
+<p><a href="../#m=aeropuerto" style="color:#fff">Ir al bingo del aeropuerto</a></p>
+</body>
+</html>

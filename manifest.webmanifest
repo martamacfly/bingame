@@ -1,7 +1,7 @@
 {
   "name": "Bingo",
   "short_name": "Bingo",
-  "description": "Bingos para jugar con los tuyos: por la calle, en la cena de Navidad, en el coche, en la playa o en la oficina.",
+  "description": "Bingos para jugar con los tuyos: por la calle, en la cena de Navidad, en el coche, en el aeropuerto, en la playa o en la oficina.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

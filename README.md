@@ -1,6 +1,6 @@
 # Bingo
 
-Juego de bingo para jugar con los tuyos. Al abrirlo eliges el juego: **callejero**, **cena de Navidad**, **viaje en coche**, **playa** u **oficina**. Cada uno tiene su estilo y sus casillas. Es una web estática (HTML + CSS + JS, sin dependencias) y además una **PWA**: se puede instalar en el móvil como si fuera una app y funciona sin conexión.
+Juego de bingo para jugar con los tuyos. Al abrirlo eliges el juego: **callejero**, **cena de Navidad**, **viaje en coche**, **aeropuerto**, **playa** u **oficina**. Cada uno tiene su estilo y sus casillas. Es una web estática (HTML + CSS + JS, sin dependencias) y además una **PWA**: se puede instalar en el móvil como si fuera una app y funciona sin conexión.
 
 ## Archivos
 
@@ -14,7 +14,7 @@ Juego de bingo para jugar con los tuyos. Al abrirlo eliges el juego: **callejero
 | `sw.js` | Service worker: guarda la app para usarla sin internet |
 | `icons/` | Iconos de la app |
 | `og/` | Imágenes de vista previa al compartir el enlace (1200×630), una general y una por juego |
-| `calle/`, `navidad/`, `coche/`, `playa/`, `oficina/` | Una página por juego solo con la vista previa (título, texto e imagen) para WhatsApp y redes; redirige al juego. El botón de compartir enlaza aquí. Si añades un juego, crea también su carpeta y su imagen |
+| `calle/`, `navidad/`, `coche/`, `aeropuerto/`, `playa/`, `oficina/` | Una página por juego solo con la vista previa (título, texto e imagen) para WhatsApp y redes; redirige al juego. El botón de compartir enlaza aquí. Si añades un juego, crea también su carpeta y su imagen |
 
 ## Juegos
 
