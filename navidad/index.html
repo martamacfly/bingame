@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bingo de la cena de Navidad</title>
-<!-- El bingo de Navidad ahora es un juego más dentro de la app principal.
-     Esta página solo redirige, conservando la partida si venías de un enlace compartido. -->
+<meta name="description" content="Tacha lo que pasa en la mesa y lo que dice la familia. Quien cante bingo primero se libra de fregar.">
+<!-- Vista previa al compartir el enlace (WhatsApp, Telegram, redes…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bingo">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Bingo de la cena de Navidad">
+<meta property="og:description" content="Tacha lo que pasa en la mesa y lo que dice la familia. Quien cante bingo primero se libra de fregar.">
+<meta property="og:url" content="https://martamacfly.github.io/bingame/navidad/">
+<meta property="og:image" content="https://martamacfly.github.io/bingame/og/navidad.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bingo de la cena de Navidad: un cartón con casillas para tachar">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Esta página existe para que el enlace compartido tenga su propia vista previa.
+     Lleva a la app principal con este juego, conservando la partida del enlace. -->
 <script>
 (function(){
   var p=new URLSearchParams(location.hash.slice(1));
@@ -13,9 +26,8 @@
   location.replace('../#'+p.toString());
 })();
 </script>
-<meta http-equiv="refresh" content="0; url=../#m=navidad">
 </head>
-<body style="background:#0f2e23;color:#f6efe0;font:16px system-ui;text-align:center;padding:40px">
-<p>El bingo de Navidad se ha mudado. <a href="../#m=navidad" style="color:#d9ac4f">Ir al bingo</a></p>
+<body style="background:#0f2e23;color:#fff;font:16px system-ui;text-align:center;padding:40px">
+<p><a href="../#m=navidad" style="color:#fff">Ir al bingo de la cena de Navidad</a></p>
 </body>
 </html>

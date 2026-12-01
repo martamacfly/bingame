@@ -194,7 +194,8 @@ const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').
 function shareUrl(){
  const p=new URLSearchParams({m:P.mode,j:S.code+'-'+S.size});
  if(S.type==='mine')p.set('c',b64e(customList().join('\n')));
- return location.origin+location.pathname+'#'+p;
+ // Cada juego tiene su carpeta (calle/, navidad/…) con su vista previa para WhatsApp y redes; desde ahí se vuelve aquí.
+ return location.origin+location.pathname.replace(/[^/]*$/,'')+P.mode+'/#'+p;
 }
 $('link').onclick=async()=>{
  const url=shareUrl();
