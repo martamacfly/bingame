@@ -2,7 +2,8 @@
    calle   — rojo tomate, ticket de papel con muescas, sello cobalto; Bungee + Nunito
    navidad — verde abeto, tarjeta crema con filete dorado, sello de lacre; Fraunces + Figtree
    coche   — asfalto, cabecera de cartel de autovía verde, línea amarilla; Overpass
-   playa   — mar turquesa, cartón color arena con olas, sello coral; Fredoka + Nunito */
+   playa   — mar turquesa, cartón color arena con olas, sello coral; Fredoka + Nunito
+   oficina — azul corporativo, hoja cuadriculada con pinza, pósits, sello de taza de café; Space Grotesk */
 :root{color-scheme:dark;
 --bg:#1f1a17;--bg2:#15110f;--paper:#fffdf8;--cell:#fff;--ink:#1f1a17;--on:#fff;--hi:#ffd23f;--hiInk:#1f1a17;
 --accent:#2546d8;--accentInk:#fff;--ghost:#efe7dc;--stamp:37,70,216;--line:#e4d9cb;--muted:#6f625a;--soft:#4a3f38;
@@ -18,6 +19,9 @@
  --accent:#f25f5c;--ghost:#fbe6bd;--stamp:242,95,92;--line:#f0dcae;--muted:#7a6a4f;--soft:#4b4636;--win:#ffe9a8;--winB:#f4a261;
  --fD:Fredoka,Nunito,sans-serif;--fB:Nunito,system-ui,sans-serif;--r:22px;--rc:14px}
 
+[data-mode=oficina]{--bg:#1e3a5f;--bg2:#152b47;--paper:#fff;--cell:#fff;--ink:#1b2433;--on:#f1f5fb;--hi:#ffe066;--hiInk:#1b2433;
+ --accent:#2563eb;--ghost:#e8edf5;--stamp:124,74,30;--line:#d5dde9;--muted:#5d6b80;--soft:#3a4659;--win:#fff4b8;--winB:#f2c200;
+ --fD:'Space Grotesk',system-ui,sans-serif;--fB:'Space Grotesk',system-ui,sans-serif;--r:6px;--rc:4px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 var(--fB);overflow-x:clip;transition:background .3s;
@@ -47,6 +51,8 @@ h1 em{font-style:normal;color:var(--hi)}
 .t-calle{--t:#e8432e;--tHi:#ffd23f;--tFont:400 22px Bungee,sans-serif}
 .t-navidad{--t:radial-gradient(circle,rgba(255,255,255,.55) 0 1.4px,transparent 2px) 0 0/34px 30px,radial-gradient(circle,rgba(255,255,255,.3) 0 1px,transparent 1.6px) 17px 15px/34px 30px,#0f2e23;--tHi:#d9ac4f;--tFont:italic 700 25px Fraunces,serif}
 .t-coche{--t:#0f7a43;--tHi:#f5c400;--tFont:900 23px Overpass,sans-serif;box-shadow:inset 0 0 0 3px #0f7a43,inset 0 0 0 5px #fff,0 6px 0 rgba(0,0,0,.25)!important}
+.t-oficina{--t:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/18px 18px,#1e3a5f;--tHi:#ffe066;--tFont:700 24px 'Space Grotesk',sans-serif}
+.t-oficina::after{content:"";position:absolute;right:14px;bottom:-8px;width:30px;height:30px;background:#ffe066;transform:rotate(8deg);box-shadow:0 2px 4px rgba(0,0,0,.3)}
 .t-playa{--t:linear-gradient(180deg,#10b3c9,#0b8fa8 84%,#f2d9a0 84%);--tHi:#ffd166;--tFont:700 24px Fredoka,sans-serif}
 
 /* ---------- Juego ---------- */
@@ -56,6 +62,7 @@ h1 em{font-style:normal;color:var(--hi)}
 [data-mode=navidad] .d-navidad{display:block;height:84px;margin-bottom:-30px}
 [data-mode=coche] .d-coche{display:block;height:22px}
 [data-mode=playa] .d-playa{display:block;height:34px}
+[data-mode=oficina] .d-oficina{display:block;height:58px;margin-bottom:-18px}
 [data-mode=calle] .deco{display:flex;flex-direction:column}
 .bulbs ellipse{animation:blink 2.4s infinite ease-in-out}
 .bulbs ellipse:nth-child(3n+2){animation-delay:.8s}.bulbs ellipse:nth-child(3n){animation-delay:1.6s}
@@ -196,6 +203,20 @@ body[data-mode=playa]{background:linear-gradient(180deg,#10b3c9 0,#0b8fa8 340px,
 [data-mode=playa] .seg,[data-mode=playa] .btn,[data-mode=playa] .back,[data-mode=playa] .seg button{border-radius:999px}
 [data-mode=playa] .panel h2{color:#07728a}
 
+/* Oficina: moqueta azul, hoja cuadriculada con pinza y pósits */
+body[data-mode=oficina]{background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.5px) 0 0/8px 8px,var(--bg)}
+[data-mode=oficina] h1,[data-mode=oficina] .panel h2,[data-mode=oficina] .score b,[data-mode=oficina] .tablecode b,[data-mode=oficina] .win-card h2,[data-mode=oficina] .toast,[data-mode=oficina] .chead .who,[data-mode=oficina] .cell.free .t{font-weight:700;letter-spacing:-.02em}
+[data-mode=oficina] .card{margin-top:30px;background:linear-gradient(#e6edf7 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#e6edf7 1px,transparent 1px) 0 0/16px 16px,var(--paper)}
+[data-mode=oficina] .card::before{content:"";position:absolute;left:50%;top:-30px;width:80px;height:44px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 44'%3E%3Cpath d='M22 22V8a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v14' fill='none' stroke='%239aa5b4' stroke-width='4'/%3E%3Cpath d='M8 20h64l-6 22H14z' fill='%231b2433'/%3E%3Cpath d='M14 24h52' stroke='%233a4659' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+[data-mode=oficina] .chead{border-bottom:2px solid var(--accent)}
+[data-mode=oficina] .cell{box-shadow:0 1px 0 var(--line);font-weight:700}
+[data-mode=oficina] .cell .t{hyphens:auto;-webkit-hyphens:auto}
+[data-mode=oficina] .g5 .cell{font-size:10.5px;letter-spacing:-.02em}
+[data-mode=oficina] .cell.free{background:var(--hi);border-color:#e0c200;transform:rotate(-2deg);box-shadow:0 3px 6px rgba(0,0,0,.18)}
+[data-mode=oficina] .panel{border-top:6px solid var(--hi)}
+[data-mode=oficina] .panel h2{color:var(--accent)}
+[data-mode=oficina] .meter i{background:repeating-linear-gradient(90deg,var(--accent) 0 10px,#5b8cf5 10px 20px)}
+
 /* Navidad más festiva: guirnalda arriba (en el HTML), nieve cayendo, acebo en las esquinas del cartón y del menú */
 [data-mode=navidad] #game{position:relative;z-index:1}
 [data-mode=navidad] body::before,body[data-mode=navidad]::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -212,9 +233,10 @@ body[data-mode=playa]{background:linear-gradient(180deg,#10b3c9 0,#0b8fa8 340px,
 .t-navidad::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;
  background:radial-gradient(ellipse 4px 6px at 50% 9px,#e5484d 90%,transparent) 0 0/44px 14px,radial-gradient(ellipse 4px 6px at 50% 9px,#f5c542 90%,transparent) 22px 0/44px 14px;
  border-top:2px solid #073220}
-/* Sello de tachar: cada juego tacha con una forma suya, distinta de su icono (calle: chincheta de mapa, Navidad: abeto, coche: volante, playa: estrella de mar) */
+/* Sello de tachar: cada juego tacha con una forma suya, distinta de su icono (calle: chincheta de mapa, Navidad: abeto, coche: volante, playa: estrella de mar, oficina: taza de café) */
 [data-mode=calle] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 3C29 3 15 18 15 38c0 27 35 59 35 59s35-32 35-59C85 18 71 3 50 3zm0 50a15 15 0 1 1 0-30 15 15 0 0 1 0 30z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 3C29 3 15 18 15 38c0 27 35 59 35 59s35-32 35-59C85 18 71 3 50 3zm0 50a15 15 0 1 1 0-30 15 15 0 0 1 0 30z'/%3E%3C/svg%3E") center/contain no-repeat}
 [data-mode=navidad] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2L23 36h12L14 62h15L7 88h37v10h12V88h37L71 62h15L65 36h12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 2L23 36h12L14 62h15L7 88h37v10h12V88h37L71 62h15L65 36h12z'/%3E%3C/svg%3E") center/contain no-repeat}
 [data-mode=coche] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4a46 46 0 1 0 0 92a46 46 0 1 0 0-92zm0 12a34 34 0 1 1 0 68a34 34 0 1 1 0-68z'/%3E%3Crect x='14' y='43' width='72' height='13' rx='5'/%3E%3Crect x='43.5' y='50' width='13' height='36'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill-rule='evenodd' d='M50 4a46 46 0 1 0 0 92a46 46 0 1 0 0-92zm0 12a34 34 0 1 1 0 68a34 34 0 1 1 0-68z'/%3E%3Crect x='14' y='43' width='72' height='13' rx='5'/%3E%3Crect x='43.5' y='50' width='13' height='36'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/svg%3E") center/contain no-repeat}
 [data-mode=playa] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50%2C12 60.6%2C37.4 88%2C39.6 67.1%2C57.6 73.5%2C84.4 50%2C70 26.5%2C84.4 32.9%2C57.6 12%2C39.6 39.4%2C37.4' stroke='black' stroke-width='13' stroke-linejoin='round'/%3E%3Cg fill='white'%3E%3Ccircle cx='50' cy='30' r='2.6'/%3E%3Ccircle cx='70' cy='46' r='2.6'/%3E%3Ccircle cx='62' cy='70' r='2.6'/%3E%3Ccircle cx='38' cy='70' r='2.6'/%3E%3Ccircle cx='30' cy='46' r='2.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50%2C12 60.6%2C37.4 88%2C39.6 67.1%2C57.6 73.5%2C84.4 50%2C70 26.5%2C84.4 32.9%2C57.6 12%2C39.6 39.4%2C37.4' stroke='black' stroke-width='13' stroke-linejoin='round'/%3E%3Cg fill='white'%3E%3Ccircle cx='50' cy='30' r='2.6'/%3E%3Ccircle cx='70' cy='46' r='2.6'/%3E%3Ccircle cx='62' cy='70' r='2.6'/%3E%3Ccircle cx='38' cy='70' r='2.6'/%3E%3Ccircle cx='30' cy='46' r='2.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+[data-mode=oficina] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 38h56v32a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20z'/%3E%3Cpath fill-rule='evenodd' d='M68 44h8a15 15 0 0 1 0 30h-8V64h8a5 5 0 0 0 0-10h-8z'/%3E%3Cpath d='M30 10c-6 7 6 11 0 20M44 8c-6 7 6 11 0 20M58 10c-6 7 6 11 0 20' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 38h56v32a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20z'/%3E%3Cpath fill-rule='evenodd' d='M68 44h8a15 15 0 0 1 0 30h-8V64h8a5 5 0 0 0 0-10h-8z'/%3E%3Cpath d='M30 10c-6 7 6 11 0 20M44 8c-6 7 6 11 0 20M58 10c-6 7 6 11 0 20' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

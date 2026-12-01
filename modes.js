@@ -103,5 +103,28 @@ playa:{
  cielo:['Avioneta con publicidad','Gaviota robando comida','Puesta de sol','Nube con forma de algo','Helicóptero','Viento que lo levanta todo'],
  frases:['«El agua está buenísima» (y está helada)','«Échate crema»','«Espera a hacer la digestión»','«¿Quién vigila las cosas?»','«Me he quemado»','«Una ola más y salimos»','«¿Dónde está la sombrilla?»','«Ya hay que irse»']
  }
+},
+oficina:{
+ name:'Bingo de la oficina',short:'En la oficina',icon:'maletin',blurb:'Reuniones, correos y la máquina de café',
+ kicker:'De lunes a viernes',title:'Bingo de la <em>oficina</em>',
+ sub:'Tacha lo que pasa entre reuniones, correos y la máquina de café. Quien cante bingo primero <b>se libra de la próxima reunión</b>.',
+ theme:'#1e3a5f',fx:'confetti',fxColors:['#ffe066','#ff9fb2','#8fe3c1','#9cc9ff','#ffffff'],
+ free:'¡Café!',
+ play:'Jugar con los compis',
+ playText:'Pasa el enlace por el chat del equipo. Sin nombre, tenéis el mismo cartón y gana quien esté más atento. Si cada uno pone su nombre, cada uno tendrá un cartón distinto.',
+ customTitle:'Casillas de vuestra oficina',
+ customText:'Cada oficina tiene lo suyo: la sala que nunca está libre, la impresora con nombre propio, la frase favorita del equipo… Escribidlo aquí, una casilla por línea.',
+ customPh:'Alguien pide la sala grande\nSe acaban las cápsulas de café\nAlguien dice «sinergia»',
+ rules:['Elige tamaño: 3×3 para una mañana, 5×5 para toda la semana.','Toca una casilla cuando pase en la oficina o en la videollamada. Si te equivocas, tócala otra vez.','Fila, columna o diagonal completa: ¡línea!','Cartón completo: ¡BINGO! Quien lo cante primero se libra de la próxima reunión.'],
+ win:'Te libras de la próxima reunión (o, como mínimo, de tomar las notas).',
+ cats:{reuniones:['calendario','#2563eb'],tecnologia:['portatil','#0f766e'],cafe:['taza','#9a5b1e'],compis:['gente','#7c3aed'],correo:['correo','#be123c'],frases:['dice','#c2410c']},
+ items:{
+ reuniones:['Reunión que podría haber sido un correo','Alguien habla con el micro silenciado','«¿Se ve mi pantalla?»','La reunión empieza tarde','La reunión se alarga','Alguien con la cámara apagada','Sale un perro o un gato en la videollamada','Alguien comparte la pantalla equivocada','Eco en la llamada','Silencio incómodo tras «¿Alguna pregunta?»','Se convoca otra reunión para hablar de esta','Alguien se conecta desde el coche','Sala ocupada sin reserva'],
+ tecnologia:['La impresora no funciona','Atasco de papel','Se cae el wifi','Alguien no encuentra su cargador','Actualización obligatoria en mal momento','Contraseña caducada','Alguien llama a informática','El proyector no detecta el portátil','El ordenador se reinicia solo','Pantalla con cuarenta pestañas abiertas','Alguien escribe con el Bloq Mayús puesto','Ratón sin pilas'],
+ cafe:['Cola en la máquina de café','Cola para el microondas','Olor a pescado en el microondas','Alguien trae dulces','Tarta de cumpleaños','Se acaba el café','Taza sin fregar en el fregadero','Alguien usa tu taza','Algo misterioso en la nevera','Alguien vuelve con un café enorme','Táper con nombre y amenaza'],
+ compis:['Alguien llega con prisas','Compañero con cascos que no oye nada','Pelea por el aire acondicionado','Alguien con chaqueta en agosto','Planta medio muerta','Alguien habla por teléfono muy alto','Alguien come en su mesa','Persona nueva buscando el baño','Silla que chirría','Alguien se estira en la silla','Alguien bosteza en una reunión','Compi que se va justo a su hora'],
+ correo:['Alguien pulsa «Responder a todos»','Correo sin el adjunto','«Te reenvío el correo»','Mensaje que solo dice «¿Tienes un minuto?»','Alguien te escribe teniéndote al lado','Correo enviado el viernes por la tarde','Respuesta automática de vacaciones','Chat con 40 mensajes sin leer','Asunto «URGENTE» en mayúsculas','Alguien contesta solo con un pulgar'],
+ frases:['«Lo hablamos luego»','«Te pongo en copia»','«Vamos a darle una vuelta»','«¿Lo tienes para ayer?»','«Esto es un quick win»','«Ponemos una reunión»','«Hay que alinearse»','«Ya es casi viernes»','«¿Quién se ha comido mi yogur?»','«Lo vemos la semana que viene»','«Llevo toda la mañana de reuniones»','«¿Me oís? ¿Me oís ahora?»']
+ }
 }
 };

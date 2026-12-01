@@ -1,6 +1,6 @@
 # Bingo
 
-Juego de bingo para jugar con los tuyos. Al abrirlo eliges el juego: **callejero**, **cena de Navidad**, **viaje en coche** o **playa**. Cada uno tiene su estilo y sus casillas. Es una web estática (HTML + CSS + JS, sin dependencias) y además una **PWA**: se puede instalar en el móvil como si fuera una app y funciona sin conexión.
+Juego de bingo para jugar con los tuyos. Al abrirlo eliges el juego: **callejero**, **cena de Navidad**, **viaje en coche**, **playa** u **oficina**. Cada uno tiene su estilo y sus casillas. Es una web estática (HTML + CSS + JS, sin dependencias) y además una **PWA**: se puede instalar en el móvil como si fuera una app y funciona sin conexión.
 
 ## Archivos
 
