@@ -4,7 +4,18 @@ const MIO=['mio','#4d7c0f'];
 // Si falta algún elemento (p. ej. el navegador aún tiene un index.html de otra versión),
 // usamos uno de mentira en vez de romper el juego entero.
 // Estadísticas anónimas (stats.js); si no está cargado, no hace nada
-const stat=(e,p)=>{try{window.stat&&window.stat(e,p)}catch(_){}};
+const stat=(e,p,salida)=>{try{window.stat&&window.stat(e,p,salida)}catch(_){}};
+// Sesión de juego: cuánto rato pasa alguien en un juego y qué hace en ese rato
+let ses=null;
+function sesionEmpieza(){if(!P.mode||!S)return;ses={juego:P.mode,t:Date.now(),tachadas:0,linea:false,bingo:false,personalizado:false,compartido:false};try{window.statJuego&&window.statJuego(P.mode)}catch(_){}}
+function sesionTermina(){
+ if(!ses)return;const s=ses;ses=null;
+ const seg=Math.round((Date.now()-s.t)/1000);if(seg<2)return;
+ stat('sesion_juego',{juego:s.juego,segundos:seg,minutos:Math.round(seg/6)/10,casillas_tachadas:s.tachadas,hizo_linea:s.linea,hizo_bingo:s.bingo,
+  tamano:S?S.size+'x'+S.size:'',tipo:S&&S.type==='mine'?'personalizado':'de serie',creo_carton_personalizado:s.personalizado,compartio:s.compartido,con_nombre:!!P.name},true);
+}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sesionTermina();else if(!ses&&!$('game').hidden)sesionEmpieza()});
+addEventListener('pagehide',sesionTermina);
 const $=id=>document.getElementById(id)||document.createElement('textarea');
 const grid=$('grid');
 
@@ -94,6 +105,7 @@ function renderPicker(){
 $('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)enter(b.dataset.pick,true)});
 function setTheme(c){document.querySelector('meta[name=theme-color]').setAttribute('content',c)}
 function showPicker(){
+ sesionTermina();try{window.statJuego&&window.statJuego('')}catch(_){}
  P.mode='';M=null;S=null;save();
  document.body.dataset.mode='';$('game').hidden=true;$('picker').hidden=false;
  document.title='Bingame';setTheme('#1f1a17');renderPicker();scrollTo(0,0);
@@ -101,6 +113,7 @@ function showPicker(){
 function enter(mode,push){
  if(!MODES[mode])return showPicker();
  P.mode=mode;M=MODES[mode];
+ sesionTermina();
  stat('juego_elegido',{juego:mode});
  S=P.games[mode]=Object.assign(fresh(),P.games[mode]||{});
  document.body.dataset.mode=mode;$('picker').hidden=true;$('game').hidden=false;
@@ -116,6 +129,7 @@ function enter(mode,push){
  if(broken){S.type='serie';startGame(newCode(),[3,4,5].includes(S.size)?S.size:4)}
  else{try{render()}catch(e){S.type='serie';startGame(newCode(),4)}}
  save();scrollTo(0,0);
+ sesionEmpieza();
 }
 const goBack=()=>{if(history.state&&history.state.g)history.back();else showPicker()};
 $('back').onclick=goBack;$('back2').onclick=goBack;
@@ -126,14 +140,14 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');
 
 grid.addEventListener('click',e=>{
  const b=e.target.closest('button.cell');if(!b)return;
- const i=+b.dataset.i;S.marks[i]=!S.marks[i];
+ const i=+b.dataset.i;S.marks[i]=!S.marks[i];if(ses&&S.marks[i])ses.tachadas++;
  const before=S.lines,now=linesDone().length;S.lines=now;
  if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.isActive)try{navigator.vibrate(S.marks[i]?25:10)}catch(_){}
  const all=S.marks.every(Boolean);
- if(all&&!S.bingo){S.bingo=true;S.end=Date.now();stat('bingo',{juego:P.mode,tamano:S.size+'x'+S.size,tipo:S.type==='mine'?'personalizado':'de serie',minutos:Math.round((S.end-S.start)/60000)});save();render();showWin();return}
+ if(all&&!S.bingo){S.bingo=true;S.end=Date.now();if(ses)ses.bingo=true;stat('bingo',{juego:P.mode,tamano:S.size+'x'+S.size,tipo:S.type==='mine'?'personalizado':'de serie',minutos:Math.round((S.end-S.start)/60000)});save();render();showWin();return}
  if(!all&&S.bingo){S.bingo=false;S.end=0}
  // La línea se canta una sola vez por cartón: la primera. Después, solo queda el bingo.
- if(now>before&&!S.lineSung){S.lineSung=true;toast('¡Línea!');stat('linea',{juego:P.mode,tamano:S.size+'x'+S.size})}
+ if(now>before&&!S.lineSung){S.lineSung=true;toast('¡Línea!');if(ses)ses.linea=true;stat('linea',{juego:P.mode,tamano:S.size+'x'+S.size})}
  save();render();
 });
 function showWin(){
@@ -177,6 +191,7 @@ function customInfo(){
 }
 $('makeCustom').onclick=()=>{
  if(!customList().length){$('customMsg').textContent='Escribe al menos una casilla.';$('custom').focus();return}
+ if(ses)ses.personalizado=true;
  stat('carton_personalizado',{juego:P.mode,casillas:customList().length});
  setType('mine');$('customMsg').textContent='¡Cartón creado! Si jugáis juntos, comparte el enlace para que los demás tengan tus casillas.';
  document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'});
@@ -204,8 +219,8 @@ function shareUrl(){
 }
 $('link').onclick=async()=>{
  const url=shareUrl();
- if(navigator.share){try{await navigator.share({title:M.name,text:'¡Juega conmigo! Abre el enlace y tendrás tu cartón.',url});stat('enlace_compartido',{juego:P.mode,como:'menu del movil'});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(url);$('msg').textContent='Enlace copiado. Mándaselo a quien juegue contigo.';stat('enlace_compartido',{juego:P.mode,como:'copiado'})}
+ if(navigator.share){try{await navigator.share({title:M.name,text:'¡Juega conmigo! Abre el enlace y tendrás tu cartón.',url});if(ses)ses.compartido=true;stat('enlace_compartido',{juego:P.mode,como:'menu del movil'});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);$('msg').textContent='Enlace copiado. Mándaselo a quien juegue contigo.';if(ses)ses.compartido=true;stat('enlace_compartido',{juego:P.mode,como:'copiado'})}
  catch(e){$('msg').textContent='Copia este enlace: '+url}
 };
 // QR del enlace de la partida, para escanearlo con el móvil en la mesa o en una pantalla
@@ -215,7 +230,7 @@ $('qrBtn').onclick=()=>{
  $('qrP').textContent=S.type==='mine'?'Con la cámara del móvil, entra en esta partida con vuestras casillas.':'Con la cámara del móvil, entra en esta misma partida.';
  $('qrCode').textContent=S.code+'-'+S.size;
  $('qrOv').classList.add('show');$('qrClose').focus();
- stat('qr_mostrado',{juego:P.mode});
+ if(ses)ses.compartido=true;stat('qr_mostrado',{juego:P.mode});
 };
 $('qrClose').onclick=()=>{$('qrOv').classList.remove('show');$('qrBtn').focus()};
 $('qrOv').addEventListener('click',e=>{if(e.target===e.currentTarget)$('qrClose').click()});
