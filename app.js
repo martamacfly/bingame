@@ -93,7 +93,7 @@ function setTheme(c){document.querySelector('meta[name=theme-color]').setAttribu
 function showPicker(){
  P.mode='';M=null;S=null;save();
  document.body.dataset.mode='';$('game').hidden=true;$('picker').hidden=false;
- document.title='Bingo';setTheme('#1f1a17');renderPicker();scrollTo(0,0);
+ document.title='Bingame';setTheme('#1f1a17');renderPicker();scrollTo(0,0);
 }
 function enter(mode,push){
  if(!MODES[mode])return showPicker();
