@@ -136,7 +136,12 @@ $('back').onclick=goBack;$('back2').onclick=goBack;
 addEventListener('popstate',e=>{if(e.state&&e.state.g)enter(e.state.g,false);else showPicker()});
 
 let toastT;
-function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),1800)}
+// Con «share», el aviso lleva un botón para compartir la imagen y dura más
+function toast(t,share){
+ const el=$('toast');$('toastT').textContent=t;$('toastBtn').hidden=!share;el.classList.add('show');
+ clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),share?6000:1800);
+}
+$('toastBtn').onclick=()=>{$('toast').classList.remove('show');openImg('linea')};
 
 grid.addEventListener('click',e=>{
  const b=e.target.closest('button.cell');if(!b)return;
@@ -147,7 +152,7 @@ grid.addEventListener('click',e=>{
  if(all&&!S.bingo){S.bingo=true;S.end=Date.now();if(ses)ses.bingo=true;stat('bingo',{juego:P.mode,tamano:S.size+'x'+S.size,tipo:S.type==='mine'?'personalizado':'de serie',minutos:Math.round((S.end-S.start)/60000)});save();render();showWin();return}
  if(!all&&S.bingo){S.bingo=false;S.end=0}
  // La línea se canta una sola vez por cartón: la primera. Después, solo queda el bingo.
- if(now>before&&!S.lineSung){S.lineSung=true;toast('¡Línea!');if(ses)ses.linea=true;stat('linea',{juego:P.mode,tamano:S.size+'x'+S.size})}
+ if(now>before&&!S.lineSung){S.lineSung=true;toast('¡Línea!',true);if(ses)ses.linea=true;stat('linea',{juego:P.mode,tamano:S.size+'x'+S.size})}
  save();render();
 });
 function showWin(){
@@ -155,6 +160,7 @@ function showWin(){
  $('winOv').classList.add('show');fx();
 }
 $('close').onclick=()=>$('winOv').classList.remove('show');
+$('winShare').onclick=()=>openImg('bingo');
 $('again').onclick=()=>{$('winOv').classList.remove('show');startGame(newCode(),S.size)};
 // Limpiar: mismo cartón y misma partida, pero sin tachar y con el reloj a cero.
 // Pide un segundo toque para no borrarlo sin querer.
@@ -223,6 +229,56 @@ $('link').onclick=async()=>{
  try{await navigator.clipboard.writeText(url);$('msg').textContent='Enlace copiado. Mándaselo a quien juegue contigo.';if(ses)ses.compartido=true;stat('enlace_compartido',{juego:P.mode,como:'copiado'})}
  catch(e){$('msg').textContent='Copia este enlace: '+url}
 };
+// Imagen del cartón para redes (share-img.js). Primero se enseña y luego se comparte:
+// así el toque en «Compartir» abre el menú del móvil al momento, sin esperar a que se dibuje.
+const SITE='bingame.piconeratech.com';
+let imgFile=null,imgURL='',imgText='',imgMomento='';
+function imgLink(){
+ // Siempre el dominio público (aunque se juegue en local). Si las casillas propias hacen el enlace
+ // demasiado largo para un QR legible, se enlaza solo al juego.
+ const p=new URLSearchParams({m:P.mode,j:S.code+'-'+S.size});
+ if(S.type==='mine')p.set('c',b64e(customList().join('\n')));
+ const u='https://'+SITE+'/'+P.mode+'/#'+p;
+ return u.length>400?'https://'+SITE+'/'+P.mode+'/':u;
+}
+async function openImg(momento){
+ if(!S||!window.BingoImg)return;
+ const state=S.bingo?'bingo':linesDone().length?'linea':'juego';
+ imgMomento=momento||state;
+ $('toast').classList.remove('show');
+ const box=$('imgBox');box.textContent='Preparando la imagen…';
+ $('imgShare').hidden=true;$('imgSave').hidden=true;
+ $('imgOv').classList.add('show');$('imgClose').focus();
+ const url=imgLink(),time=fmt((S.end||Date.now())-S.start),win=new Set(linesDone().flat());
+ const mk=S.marks.filter(Boolean).length;
+ try{
+  const blob=await BingoImg.make({
+   name:M.name,state,size:S.size,code:S.code+'-'+S.size,time,url,site:SITE,fxColors:M.fxColors,
+   cells:S.cells.map(c=>{if(c.c==='free')return{t:c.t,free:true};const[ic,col]=cat(c.c);return{t:c.t,ic,col}}),
+   marks:S.marks,win,marked:mk,total:S.marks.length,lines:linesDone().length
+  });
+  if(!$('imgOv').classList.contains('show'))return;
+  imgFile=new File([blob],'bingame-'+P.mode+'.png',{type:'image/png'});
+  if(imgURL)URL.revokeObjectURL(imgURL);imgURL=URL.createObjectURL(blob);
+  imgText=(state==='bingo'?'¡BINGO! He completado el cartón del '+M.name+' en '+time+'.':state==='linea'?'¡Línea en el '+M.name+'!':'Estoy jugando al '+M.name+'.')+' ¿Te apuntas? '+url;
+  box.innerHTML='';const im=new Image();im.src=imgURL;im.alt='Imagen de tu cartón del '+M.name+' para compartir';box.append(im);
+  $('imgSave').href=imgURL;$('imgSave').download=imgFile.name;$('imgSave').hidden=false;
+  $('imgShare').hidden=!(navigator.canShare&&navigator.canShare({files:[imgFile]}));
+  ($('imgShare').hidden?$('imgSave'):$('imgShare')).focus();
+ }catch(e){box.textContent='No se ha podido crear la imagen.'}
+}
+function imgShared(como){if(ses)ses.compartido=true;stat('imagen_compartida',{juego:P.mode,momento:imgMomento,como})}
+$('imgBtn').onclick=()=>openImg();
+$('imgShare').onclick=async()=>{
+ if(!imgFile)return;
+ try{await navigator.share({files:[imgFile],title:M.name,text:imgText});imgShared('menu del movil')}
+ catch(e){if(e.name!=='AbortError')$('imgSave').click()}
+};
+$('imgSave').addEventListener('click',()=>imgShared('descargada'));
+$('imgClose').onclick=()=>{$('imgOv').classList.remove('show');$('imgBox').innerHTML='';imgFile=null;if(imgURL){URL.revokeObjectURL(imgURL);imgURL=''}};
+$('imgOv').addEventListener('click',e=>{if(e.target===e.currentTarget)$('imgClose').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('imgOv').classList.contains('show'))$('imgClose').click()});
+
 // QR del enlace de la partida, para escanearlo con el móvil en la mesa o en una pantalla
 $('qrBtn').onclick=()=>{
  const url=shareUrl();

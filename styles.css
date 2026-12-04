@@ -272,3 +272,16 @@ body[data-mode=oficina]{background:radial-gradient(circle,rgba(255,255,255,.05) 
 [data-mode=oficina] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 38h56v32a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20z'/%3E%3Cpath fill-rule='evenodd' d='M68 44h8a15 15 0 0 1 0 30h-8V64h8a5 5 0 0 0 0-10h-8z'/%3E%3Cpath d='M30 10c-6 7 6 11 0 20M44 8c-6 7 6 11 0 20M58 10c-6 7 6 11 0 20' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M14 38h56v32a20 20 0 0 1-20 20H34a20 20 0 0 1-20-20z'/%3E%3Cpath fill-rule='evenodd' d='M68 44h8a15 15 0 0 1 0 30h-8V64h8a5 5 0 0 0 0-10h-8z'/%3E%3Cpath d='M30 10c-6 7 6 11 0 20M44 8c-6 7 6 11 0 20M58 10c-6 7 6 11 0 20' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 [data-mode=aeropuerto] .cell .stamp{border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M40 4h20a4 4 0 0 1 4 4v18h-7V11H43v15h-7V8a4 4 0 0 1 4-4z'/%3E%3Cpath fill-rule='evenodd' d='M28 26h44a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V36a10 10 0 0 1 10-10zM35 37v42h6V37zM59 37v42h6V37z'/%3E%3Ccircle cx='32' cy='94' r='5'/%3E%3Ccircle cx='68' cy='94' r='5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M40 4h20a4 4 0 0 1 4 4v18h-7V11H43v15h-7V8a4 4 0 0 1 4-4z'/%3E%3Cpath fill-rule='evenodd' d='M28 26h44a10 10 0 0 1 10 10v44a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V36a10 10 0 0 1 10-10zM35 37v42h6V37zM59 37v42h6V37z'/%3E%3Ccircle cx='32' cy='94' r='5'/%3E%3Ccircle cx='68' cy='94' r='5'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Compartir imagen ---------- */
+.toast{display:flex;align-items:center;gap:12px}
+.toast-btn{border:0;background:var(--hiInk);color:var(--hi);font:800 14px var(--fB);min-height:36px;padding:0 14px;border-radius:999px;cursor:pointer;text-transform:none;letter-spacing:0;font-style:normal}
+.toast-btn[hidden]{display:none}
+.win-share{width:100%;margin-bottom:10px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+a.btn[hidden]{display:none}
+.img-card{max-width:420px}
+.img-card h2{font-size:clamp(26px,7vw,34px)}
+.img-box{margin:14px auto 0;aspect-ratio:4/5;max-height:56vh;max-width:100%;border-radius:10px;overflow:hidden;background:var(--ghost);display:grid;place-items:center;color:var(--muted);font-weight:800}
+.img-box img{display:block;width:100%;height:100%;object-fit:contain}
+.img-card .img-note{font-size:14px;font-weight:700;color:var(--muted);margin:10px 0 14px}
