@@ -17,21 +17,29 @@ calle:{
  cats:{animal:['animal','#c2410c'],gente:['gente','#2546d8'],ropa:['ropa','#a21caf'],vehiculo:['vehiculo','#0f766e'],calle:['calle','#57534e'],cielo:['cielo','#0284c7'],comida:['helado','#d97706'],raro:['raro','#be123c']},
  items:{
  animal:['Perro con ropa','Perro en un bolso o carrito','Dos perros iguales','Perro salchicha','Gato en una ventana','Paloma comiendo algo raro','Perro con lacito','Perro tirando de su dueño',
-  'Perro','Gato','Paloma','Perro grande con dueño pequeño','Gaviota en plena ciudad','Perro con gafas o botas','Gato tomando el sol','Cotorra o loro en un árbol'],
+  'Perro','Gato','Paloma','Perro grande con dueño pequeño','Gaviota en plena ciudad','Perro con gafas o botas','Gato tomando el sol','Cotorra o loro en un árbol',
+  'Perro negro','Perro blanco','Perro pequeño','Perro sin correa','Dos perros oliéndose','Perro esperando en la puerta de una tienda','Perro ladrando','Perro con pelota','Gato negro','Gorrión','Paloma en una estatua','Pájaro en un árbol','Alguien con dos perros','Caca de perro en la acera','Mariposa'],
  gente:['Niño con globo','Pareja vestida a juego','Alguien hablando solo con cascos','Abuelo con boina','Alguien corriendo tras el bus','Despedida de soltero/a','Turista con mapa','Alguien bailando en la calle','Señora con carro de la compra','Bebé llorando','Alguien haciéndose un selfie','Músico callejero','Alguien en zapatillas de casa','Alguien con un ramo de flores','Persona disfrazada','Alguien cargando un mueble','Grupo con guía y banderita','Abuelos de la mano',
-  'Alguien con paraguas','Niño en patinete','Alguien paseando al perro','Policía','Alguien con mochila','Repartidor con prisa','Alguien que se tropieza','Gemelos','Alguien con un instrumento a cuestas','Novios haciéndose fotos de boda','Alguien leyendo el periódico de papel','Persona con el pelo de colores'],
+  'Alguien con paraguas','Niño en patinete','Alguien paseando al perro','Policía','Alguien con mochila','Repartidor con prisa','Alguien que se tropieza','Gemelos','Alguien con un instrumento a cuestas','Novios haciéndose fotos de boda','Alguien leyendo el periódico de papel','Persona con el pelo de colores',
+  'Alguien con gafas','Alguien hablando por teléfono','Alguien con barba','Alguien con carrito de bebé','Alguien en bici','Alguien esperando el bus','Pareja de la mano','Alguien con auriculares','Alguien con bastón','Alguien mirando el móvil al cruzar','Dos personas saludándose','Alguien atándose los zapatos','Barrendero','Cartero','Alguien con un bolso enorme','Alguien con sombrero','Grupo de amigos riendo','Alguien con un tatuaje','Alguien con la capucha puesta','Niño de la mano de su abuelo o abuela','Alguien tirando la basura','Alguien sacando dinero del cajero','Alguien con una bolsa de tela','Alguien regando las plantas del balcón','Alguien asomado a la ventana','Alguien hablando con su perro','Alguien pelirrojo','Alguien con muletas','Niño con mochila'],
  ropa:['Calcetines con sandalias','Sombrero llamativo','Camiseta de fútbol','Alguien vestido de un solo color','Gafas de sol en la cabeza','Abrigo de pelo','Chándal completo','Riñonera','Camiseta con frase en inglés','Pijama en la calle','Botas de agua',
-  'Gorra','Bufanda','Alguien con traje y corbata','Zapatos de tacón','Ropa con brillos','Camiseta de un grupo de música','Gafas de sol con forma de corazón','Uniforme de colegio','Calcetines de colores distintos'],
+  'Gorra','Bufanda','Alguien con traje y corbata','Zapatos de tacón','Ropa con brillos','Camiseta de un grupo de música','Gafas de sol con forma de corazón','Uniforme de colegio','Calcetines de colores distintos',
+  'Camiseta blanca','Vaqueros','Zapatillas blancas','Alguien vestido de negro de arriba abajo','Camisa de cuadros','Ropa de rayas','Chaqueta vaquera','Vestido de flores','Zapatillas de colores','Sudadera con capucha','Pantalón corto','Jersey de lana','Guantes','Gorro de lana','Abrigo largo','Camiseta amarilla','Pendientes grandes','Ropa de deporte','Chaleco','Gorra hacia atrás'],
  vehiculo:['Coche con la L','Moto de reparto','Coche tuneado','Bici con cesta','Furgoneta de mudanza','Coche mal aparcado','Camión de la basura','Descapotable','Taxi libre','Grúa llevándose un coche','Patinete eléctrico','Coche con pegatinas','Autobús turístico',
-  'Autobús','Bici','Moto','Coche rojo','Ambulancia con sirena','Limusina','Coche antiguo','Furgoneta de helados','Bici tándem','Carro de caballos'],
+  'Autobús','Bici','Moto','Coche rojo','Ambulancia con sirena','Limusina','Coche antiguo','Furgoneta de helados','Bici tándem','Carro de caballos',
+  'Coche blanco','Coche negro','Coche gris','Coche azul','Coche amarillo','Coche verde','Taxi','Furgoneta blanca','Camión de reparto','Coche eléctrico','Moto aparcada en la acera','Bici aparcada','Coche pitando','Coche aparcando','Coche con la ventanilla bajada','Perro asomado a la ventanilla de un coche','Furgoneta con publicidad','Coche con matrícula de otro país','Patinete en mitad de la acera','Autobús lleno','Coche de policía','Coche con el maletero abierto'],
  calle:['Obra con vallas','Alguien leyendo en un banco','Grafiti de un animal','Cartel con faltas','Zapato abandonado','Buzón amarillo','Cola en una tienda','Ropa tendida en un balcón','Bandera en un balcón','Carrito de súper abandonado','Charco enorme','Cartel de se vende','Terraza llena','Fuente','Peluche perdido','Bicicleta sin rueda',
-  'Semáforo en rojo','Paso de cebra','Papelera llena','Kiosco','Banco vacío','Escaparate con maniquí','Figura de un gato en un balcón','Cartel de perro perdido','Cabina de teléfono','Puerta pintada de un color chillón'],
+  'Semáforo en rojo','Paso de cebra','Papelera llena','Kiosco','Banco vacío','Escaparate con maniquí','Figura de un gato en un balcón','Cartel de perro perdido','Cabina de teléfono','Puerta pintada de un color chillón',
+  'Farola','Contenedor amarillo','Contenedor azul','Contenedor de vidrio','Banco','Árbol','Señal de prohibido aparcar','Semáforo en verde','Cajero automático','Farmacia','Bar','Panadería','Peluquería','Parada de bus','Alcantarilla','Bolardo','Maceta en la calle','Cartel de rebajas','Balcón con plantas','Toldo','Persiana bajada','Escaleras','Bici atada a una farola','Pintada en una pared','Estanco','Andamio','Iglesia','Parque infantil','Cartel de un concierto','Cartel de se alquila','Chicle pegado en el suelo','Farola encendida','Reloj en una fachada','Tienda de chinos','Obra en la acera','Puerta de garaje'],
  cielo:['Avión en el cielo','Nube con forma de algo','Árbol en flor','Macetas en una ventana','Luna de día','Pájaro en un cable','Hoja gigante',
-  'Sol','Nube negra','Dron','Globo escapado en el cielo','Bandada de pájaros','Dos estelas de avión cruzadas'],
+  'Sol','Nube negra','Dron','Globo escapado en el cielo','Bandada de pájaros','Dos estelas de avión cruzadas',
+  'Nube','Pájaros volando','Árbol sin hojas','Hojas secas en el suelo','Antena en un tejado','Grúa de obra','Cielo azul','Estela de avión','Luna','Estrella','Bandera ondeando','Tejado con tejas','Chimenea'],
  comida:['Alguien con helado','Churrería','Alguien con barra de pan','Puesto de castañas','Café para llevar','Alguien comiendo andando','Bolsa de la panadería','Alguien con pipas',
-  'Frutería','Bar con tapas en la barra','Alguien con bolsas del súper','Puesto de fruta en la calle','Food truck','Alguien llevando una tarta'],
+  'Frutería','Bar con tapas en la barra','Alguien con bolsas del súper','Puesto de fruta en la calle','Food truck','Alguien llevando una tarta',
+  'Alguien bebiendo agua','Alguien comiendo un bocadillo','Supermercado','Alguien con un café en una terraza','Máquina expendedora','Pastelería','Bolsa de comida rápida','Repartidor de comida a domicilio','Pizzería','Alguien comiendo chuches','Heladería','Alguien con un refresco','Kebab','Restaurante chino'],
  raro:['Estatua humana','Alguien empujando un coche','Animal exótico de paseo','Alguien con loro o hurón','Coche lleno de globos','Algo de otra época',
-  'Alguien paseando a un conejo','Sofá abandonado en la calle','Alguien en monociclo','Cosplay completo','Rodaje de una película o anuncio','Alguien con un gato al hombro','Árbol con algo colgado','Declaración de amor en una pared']
+  'Alguien paseando a un conejo','Sofá abandonado en la calle','Alguien en monociclo','Cosplay completo','Rodaje de una película o anuncio','Alguien con un gato al hombro','Árbol con algo colgado','Declaración de amor en una pared',
+  'Coche con la alarma sonando','Alguien buscando algo en el suelo','Alguien perdido mirando el móvil','Alguien corriendo con traje','Alguien cantando por la calle']
  }
 },
 navidad:{
@@ -52,19 +60,24 @@ navidad:{
  dice:['«¿Y tú para cuándo novio/a?»','«¡Cómo has crecido!»','«Estás más delgado/a»','«Estás más gordo/a»','«¿Para cuándo la boda?»','«¿Para cuándo el niño?»','«Ni machismo ni feminismo»','«Come, que no has comido nada»','«En mis tiempos…»','«¿Y los estudios qué tal?»',
   '«Este año no compramos tanto»','«Yo turrón no quiero» (y come)','«Esto antes no pasaba»','«¿Quién quiere más?»','«Llévate un táper»','«Apaga la tele, que estamos comiendo»',
   '«Qué rico está todo»','«Hay comida para un regimiento»','«El año que viene lo hacemos en tu casa»','«Ya no hay Navidades como las de antes»','«¿Y el trabajo, bien?»','«Tu primo ya se ha comprado un piso»',
-  '«¡Feliz Navidad!»','«¿Quién quiere vino?»','«Pásame la sal»','«Qué frío hace»','«Tú no has cambiado nada»','«Esto lo hacía tu abuela»','«Yo es que no tengo hambre»','«Mañana, a dieta»'],
+  '«¡Feliz Navidad!»','«¿Quién quiere vino?»','«Pásame la sal»','«Qué frío hace»','«Tú no has cambiado nada»','«Esto lo hacía tu abuela»','«Yo es que no tengo hambre»','«Mañana, a dieta»',
+  '«¿Quién ha hecho esto?»','«Está buenísimo»','«Pásame el pan»','«¡Salud!»','«Hay que hacerse una foto»','«Qué guapo/a vienes»','«Yo ya no ceno más»','«Cuidado, que quema»'],
  comida:['Sobran langostinos','Alguien se quema con la sopa','El asado tarda más de lo previsto','Pelea por el último trozo','Alguien pela gambas con cuchillo y tenedor',
   'Mancha en el mantel bueno','Alguien no prueba nada «porque está a dieta»','Turrón duro que no hay quien parta','Sale el mismo postre de todos los años','Alguien repite tres veces','Se acaba el pan',
-  'Jamón','Gambas o langostinos','Polvorones','Cava','Alguien se mancha la camisa','Postre que nadie sabe qué es','Sale un plato quemado'],
+  'Jamón','Gambas o langostinos','Polvorones','Cava','Alguien se mancha la camisa','Postre que nadie sabe qué es','Sale un plato quemado',
+  'Turrón','Sopa','Pan','Agua con gas','Mazapán','Queso','Marisco','Bombones'],
  mesa:['Brindis que nadie escucha','Alguien da golpecitos a la copa','Se rompe una copa o un plato','Alguien pide silencio y no lo consigue','Faltan sillas',
   'Mesa supletoria para los primos','Alguien se sienta en el sitio de otro','Se brinda dos veces',
-  'Servilletas de Navidad','Velas encendidas','Se cae un tenedor al suelo','Alguien come de pie','Mesa con dos alturas'],
+  'Servilletas de Navidad','Velas encendidas','Se cae un tenedor al suelo','Alguien come de pie','Mesa con dos alturas',
+  'Mantel rojo','Copas de cristal','Centro de mesa','La vajilla buena','Alguien rellena las copas'],
  tele:['Videollamada con quien no ha venido','Foto de grupo que hay que repetir','Alguien con el móvil en la mesa','Audio de WhatsApp a todo volumen',
   'Llega una felicitación en cadena','El abuelo no sabe colgar la videollamada','Alguien pone la tele «solo un momento»','Alguien sube una historia de la cena',
-  'Anuncio de turrón','Alguien enseña un vídeo del móvil','Película de Navidad en la tele','Alguien graba a todos cantando','Salta la luz'],
+  'Anuncio de turrón','Alguien enseña un vídeo del móvil','Película de Navidad en la tele','Alguien graba a todos cantando','Salta la luz',
+  'Música de fondo','Tele encendida','Alguien hace una foto a la comida'],
  familia:['Alguien llega tarde','Anécdota de siempre contada otra vez','Se habla de un familiar que no está','Alguien llora de emoción','Comparan a dos primos',
   'Niño debajo de la mesa','El perro pidiendo comida','Alguien se ofrece a fregar y no le dejan','Jersey navideño','Gorro de Papá Noel','Alguien saca fotos viejas','Alguien sale a tomar el aire',
-  'Abrazo largo','Beso de abuela que deja marca','Alguien trae a su pareja nueva','Niño con juguete nuevo','Alguien pide la contraseña del wifi','Gato subido al árbol','Se cae el belén o el árbol','Alguien se equivoca de nombre'],
+  'Abrazo largo','Beso de abuela que deja marca','Alguien trae a su pareja nueva','Niño con juguete nuevo','Alguien pide la contraseña del wifi','Gato subido al árbol','Se cae el belén o el árbol','Alguien se equivoca de nombre',
+  'Primos jugando','Alguien ríe a carcajadas','Alguien en la cocina todo el rato','Alguien recoge la mesa','Alguien se cambia de silla'],
  lio:['Sale la política','Alguien dice «no vamos a hablar de política»','Discusión por fútbol','Se habla del precio de la vivienda','Alguien defiende una teoría rara',
   'Alguien que lo sabe todo de todo','Debate sobre a qué hora se cenaba antes','Alguien se ofende por una broma',
   'Discusión por la calefacción','Alguien corrige a otro','Pelea por quién friega','Debate de tortilla con o sin cebolla','Alguien explica algo que no sabe hacer'],
@@ -90,15 +103,20 @@ coche:{
  cats:{frases:['dice','#c2410c'],carretera:['senal','#b45309'],vehiculos:['vehiculo','#0f766e'],paisaje:['montana','#15803d'],parada:['gasolina','#2546d8'],raro:['raro','#be123c']},
  items:{
  frases:['«¿Cuánto queda?»','«Tengo pis»','«Me mareo»','«Bajad la música»','«Esa canción otra vez no»','«Por aquí no era»','«El GPS dice otra cosa»','«¿Paramos a comer?»','«Yo aquí ya he estado»','«¡Que no me toques!»','«No hay cobertura»','«Pon el aire»','«Tengo hambre»','«Mira, mira, ¡ahí!» (y ya ha pasado)','«¿Quién ha traído agua?»',
-  '«¿Habéis cerrado la casa?»','«Ponte el cinturón»','«No toques eso»','«Ya casi estamos»','«¿Alguien ha cogido el cargador?»','«Mira qué vistas»','«Échate una siesta»','«Esta salida no, la siguiente»'],
+  '«¿Habéis cerrado la casa?»','«Ponte el cinturón»','«No toques eso»','«Ya casi estamos»','«¿Alguien ha cogido el cargador?»','«Mira qué vistas»','«Échate una siesta»','«Esta salida no, la siguiente»',
+  '«Sube el volumen»','«¿Dónde estamos?»','«Qué sueño»','«Me aburro»','«Abre la ventanilla»','«¿Ponemos música?»','«Cuidado con ese»','«Pásame una galleta»','«¿A qué hora llegamos?»','«Este no sabe conducir»'],
  carretera:['Radar','Peaje','Túnel largo','Rotonda con escultura rara','Señal de curva peligrosa','Señal de animales sueltos','Obras en la carretera','Atasco','Puente sobre un río','Pueblo con nombre gracioso','Cartel de bienvenida a otra provincia','Toro gigante en una colina','Cartel de «cambio de sentido»','Carretera recta hasta el horizonte',
-  'Gasolinera','Puente','Señal de stop','Curva cerrada','Cartel de restaurante con foto','Carretera de montaña con curvas','Paso a nivel','Cartel escrito en otro idioma'],
+  'Gasolinera','Puente','Señal de stop','Curva cerrada','Cartel de restaurante con foto','Carretera de montaña con curvas','Paso a nivel','Cartel escrito en otro idioma',
+  'Señal de velocidad','Cartel de salida','Rotonda','Autovía','Cartel de kilómetros','Señal de ceda el paso','Línea continua','Cartel de hotel','Cartel azul de autovía','Coche adelantando'],
  vehiculos:['Caravana o autocaravana','Camión de animales','Coche con bicis en el techo','Coche de autoescuela','Tractor','Coche de otro país','Coche cargado hasta arriba','Guardia Civil de tráfico','Camión que lleva coches','Matrícula capicúa','Coche igual que el nuestro','Moto con dos personas','Ambulancia',
-  'Coche blanco','Coche rojo','Camión','Moto','Autobús','Coche eléctrico cargando','Coche de boda','Camión cisterna','Coche clásico','Vehículo militar','Coche fúnebre'],
+  'Coche blanco','Coche rojo','Camión','Moto','Autobús','Coche eléctrico cargando','Coche de boda','Camión cisterna','Coche clásico','Vehículo militar','Coche fúnebre',
+  'Coche negro','Coche gris','Coche azul','Furgoneta','Taxi','Camión con remolque','Coche con remolque','Coche pitando'],
  paisaje:['Vacas','Ovejas','Caballos','Molinos de viento','Castillo','Campo de girasoles','Embalse','Nieve en las montañas','Arcoíris','Nido de cigüeña','Olivos hasta donde alcanza la vista','Viñedos','Mar a lo lejos',
-  'Árboles','Río','Montaña','Casa abandonada','Pueblo en lo alto de un cerro','Ermita','Burro','Cabra en una roca','Placas solares','Avioneta fumigando'],
+  'Árboles','Río','Montaña','Casa abandonada','Pueblo en lo alto de un cerro','Ermita','Burro','Cabra en una roca','Placas solares','Avioneta fumigando',
+  'Campo arado','Pinos','Casa de campo','Campo verde','Granja','Pueblo a lo lejos','Iglesia con campanario','Gallinas','Torre de alta tensión'],
  parada:['Área de servicio','Bocadillo en el coche','Alguien se duerme','Cola para el baño','Alguien compra algo raro en la gasolinera','Llenar el depósito','Foto en un mirador','Cantar todos juntos','Discusión por la música','Se derrama algo en el coche','Alguien se olvida algo en la parada',
-  'Comprar agua','Estirar las piernas','Pis en el campo','Café de máquina','Alguien se pierde en el área de servicio','Comprar un recuerdo hortera'],
+  'Comprar agua','Estirar las piernas','Pis en el campo','Café de máquina','Alguien se pierde en el área de servicio','Comprar un recuerdo hortera',
+  'Comer chuches','Alguien pone su canción','Alguien mira el móvil','Alguien se descalza','Alguien pide parar','Pasar por un pueblo'],
  raro:['Algo atado en el techo de un coche','Persona haciendo autostop','Animal en el arcén','Coche lleno de pegatinas','Alguien saluda desde otro coche','Coche con un muñeco en la ventana',
   'Ciclistas en grupo','Peregrinos andando','Remolque con una barca','Casa construida a medias','Rebaño cruzando la carretera','Coche con una puerta de otro color','Coche con adornos de Navidad fuera de temporada']
  }
@@ -119,17 +137,23 @@ aeropuerto:{
  cats:{seguridad:['escudo','#0f766e'],equipaje:['maleta','#9a5b1e'],esperas:['reloj','#be123c'],gente:['gente','#7c3aed'],aire:['cielo','#2563eb'],frases:['dice','#c2410c']},
  items:{
  seguridad:['Alguien pita en el arco de seguridad','Botella de agua confiscada','Alguien se descalza en el control','Bandeja llena de cosas','Portátil fuera de la mochila','Líquidos en bolsita','Alguien se olvidó las llaves en el bolsillo','Registro de mochila','Cola de seguridad interminable','Alguien vuelve a pasar por el arco','Cinturón en la bandeja',
-  'Enseñar la tarjeta de embarque','Escáner corporal','Perro de seguridad','Alguien sujetándose el pantalón sin cinturón','Alguien se bebe el agua de un trago antes del control'],
+  'Enseñar la tarjeta de embarque','Escáner corporal','Perro de seguridad','Alguien sujetándose el pantalón sin cinturón','Alguien se bebe el agua de un trago antes del control',
+  'Bandeja gris','Policía en la terminal','Alguien se vuelve a poner los zapatos'],
  equipaje:['Maleta que pesa demasiado','Alguien pasa cosas de una maleta a otra en el suelo','Maleta igual que la tuya','Maleta con cinta de colores','Cinta de equipaje que no arranca','Tu maleta sale la última','Maleta que no cabe en el compartimento','Bolsa de mano que es una maleta','Alguien con tres capas de ropa para no facturar','Funda de guitarra o tabla de surf','Carrito de equipaje rebelde','Maleta envuelta en plástico',
-  'Maleta negra','Maleta de color chillón','Mochila enorme','Etiqueta de equipaje de otro viaje','Maleta con pegatinas','Alguien sentado encima de la maleta para cerrarla','Equipaje especial: bici, silla o caja enorme'],
+  'Maleta negra','Maleta de color chillón','Mochila enorme','Etiqueta de equipaje de otro viaje','Maleta con pegatinas','Alguien sentado encima de la maleta para cerrarla','Equipaje especial: bici, silla o caja enorme',
+  'Maleta azul','Maleta roja','Maleta de cuatro ruedas','Bolso grande'],
  esperas:['Vuelo retrasado','Cambio de puerta de embarque','Cola para embarcar antes de que llamen','Alguien corriendo por la terminal','Alguien durmiendo en el suelo','Gente rodeando el único enchufe','Alguien mira la pantalla de salidas mil veces','Café carísimo','Bocadillo a precio de oro','Alguien probando perfumes en el duty free','El wifi del aeropuerto no va','Videollamada a gritos',
-  'Panel de salidas','Alguien cargando el móvil','Cola en el baño','Alguien jugando a la consola','Vuelo cancelado','Alguien durmiendo en tres sillas'],
+  'Panel de salidas','Alguien cargando el móvil','Cola en el baño','Alguien jugando a la consola','Vuelo cancelado','Alguien durmiendo en tres sillas',
+  'Alguien leyendo','Alguien con cascos','Alguien comiendo un bocadillo','Tienda de revistas','Alguien mirando el reloj','Cola en la cafetería'],
  gente:['Despedida con lágrimas','Reencuentro con cartel de bienvenida','Chófer con un cartel y un nombre','Grupo de despedida de soltero','Almohada de viaje al cuello','Gafas de sol dentro de la terminal','Tripulación desfilando con sus maletas','Niño subido a una maleta con ruedas','Alguien con sombrero de su viaje','Alguien en pijama','Mascota en transportín',
-  'Piloto','Azafata o azafato','Familia con niños pequeños','Alguien en traje con prisa','Equipo deportivo viajando junto','Famoso o alguien que lo parece','Persona disfrazada','Monja o cura'],
+  'Piloto','Azafata o azafato','Familia con niños pequeños','Alguien en traje con prisa','Equipo deportivo viajando junto','Famoso o alguien que lo parece','Persona disfrazada','Monja o cura',
+  'Alguien con gorra','Alguien con sudadera','Pareja de la mano','Alguien hablando por teléfono','Niño con mochila de ruedas','Alguien con gafas de sol','Alguien en chanclas','Grupo de amigos'],
  aire:['Aplauso al aterrizar','Alguien se levanta antes de que se apague la señal','Turbulencias','Bebé llorando','Patada en el respaldo','Pelea por el reposabrazos','Alguien reclina el asiento a tope','El carrito de bebidas bloquea el pasillo','Alguien se duerme antes de despegar','Nubes por la ventanilla','Se taponan los oídos','Cola para el baño del avión',
-  'Ala del avión por la ventanilla','Demostración de seguridad','Carrito de comida','Ves una ciudad desde arriba','Alguien pide una manta','Arcoíris desde el avión','Alguien ve una peli entera'],
+  'Ala del avión por la ventanilla','Demostración de seguridad','Carrito de comida','Ves una ciudad desde arriba','Alguien pide una manta','Arcoíris desde el avión','Alguien ve una peli entera',
+  'Alguien mira por la ventanilla','Alguien escucha música','Alguien lee la revista del avión','Alguien con antifaz','Se apagan las luces de la cabina'],
  frases:['«Último aviso para el pasajero…»','«¿Es esta nuestra puerta?»','«Embarcamos por la parte trasera»','«Pongan sus dispositivos en modo avión»','«¿Llevas los pasaportes?»','«¿Ventanilla o pasillo?»','«Les habla el comandante»','«Bienvenidos a…»','«No me cabe la maleta»','«¿Cuánto falta para embarcar?»','«Vamos con un poco de retraso»','«Tripulación, puertas en automático»',
-  '«Buen viaje»','«Tarjetas de embarque en la mano»','«¿Agua o zumo?»','«Hemos aterrizado»','«Abróchense los cinturones»','«¿Has puesto el móvil en modo avión?»']
+  '«Buen viaje»','«Tarjetas de embarque en la mano»','«¿Agua o zumo?»','«Hemos aterrizado»','«Abróchense los cinturones»','«¿Has puesto el móvil en modo avión?»',
+  '«Perdón, ¿me deja pasar?»','«¿Dónde está el baño?»','«Tengo hambre»','«¿Has cogido el cargador?»']
  }
 },
 playa:{
@@ -148,17 +172,23 @@ playa:{
  cats:{gente:['gente','#2546d8'],mar:['ola','#0284c7'],cosas:['sombrilla','#be123c'],comida:['helado','#d97706'],cielo:['sol','#ca8a04'],frases:['dice','#c2410c']},
  items:{
  gente:['Alguien rojo como una gamba','Bañador muy pequeño','Alguien enterrado en la arena','Niño llorando por la arena','Pareja haciéndose fotos','Alguien durmiendo la siesta','Gente jugando a las palas','Alguien leyendo un libro gordo','Sombrero de paja enorme','Alguien haciendo yoga','Alguien con detector de metales','Socorrista silbando','Chanclas con calcetines','Bebé con gorrito','Toalla de un equipo de fútbol',
-  'Alguien con gorra','Niño con cubo','Alguien nadando','Gente jugando al fútbol','Abuelos en sillas plegables','Alguien echándose crema','Alguien con aletas por la arena','Tatuaje enorme','Alguien corriendo por la orilla','Grupo cantando con guitarra','Alguien que llega a las ocho de la mañana a coger sitio'],
+  'Alguien con gorra','Niño con cubo','Alguien nadando','Gente jugando al fútbol','Abuelos en sillas plegables','Alguien echándose crema','Alguien con aletas por la arena','Tatuaje enorme','Alguien corriendo por la orilla','Grupo cantando con guitarra','Alguien que llega a las ocho de la mañana a coger sitio',
+  'Alguien con gafas de sol','Alguien en chanclas','Niño con manguitos','Alguien mirando el móvil','Bañador de flores','Alguien con sombrero','Alguien paseando por la orilla','Alguien tomando el sol','Niño corriendo','Perro en la playa'],
  mar:['Bandera amarilla','Bandera roja','Medusa','Ola que moja una toalla','Alguien en paddle surf','Moto de agua','Barco a lo lejos','Alguien con gafas de buceo','Pez','Cangrejo','Alguien que no se mete porque está fría','Flotador que se lleva el viento',
-  'Ola grande','Alguien en kayak','Velero','Concha','Alga en el pie','Piedra con forma rara','Delfín','Alguien haciendo surf','Barco pirata turístico','Botella flotando'],
+  'Ola grande','Alguien en kayak','Velero','Concha','Alga en el pie','Piedra con forma rara','Delfín','Alguien haciendo surf','Barco pirata turístico','Botella flotando',
+  'Ola','Espuma','Gente en el agua','Alguien mojándose los pies','Rocas','Barca'],
  cosas:['Sombrilla volando','Nevera portátil','Castillo de arena','Flotador con forma de animal','Pelota de playa','Toalla gigante','Altavoz con música','Cometa','Hamaca de alquiler','Cubo y pala olvidados','Chancla perdida',
-  'Toalla de rayas','Silla plegable','Crema solar','Libro','Radio a pilas','Tienda de campaña de playa','Bandera de un país en la sombrilla','Agujero enorme en la arena','Ducha de la playa'],
+  'Toalla de rayas','Silla plegable','Crema solar','Libro','Radio a pilas','Tienda de campaña de playa','Bandera de un país en la sombrilla','Agujero enorme en la arena','Ducha de la playa',
+  'Sombrilla','Toalla','Chanclas','Gafas de sol','Bolsa de playa','Gorra','Cubo','Papelera de la playa','Pasarela de madera','Huella en la arena'],
  comida:['Vendedor de cocos o mojitos','Bocadillo con arena','Sandía','Helado derritiéndose','Alguien comiendo pipas','Tortilla en un táper','Chiringuito lleno','Alguien con una bebida fría',
-  'Botella de agua','Fruta','Patatas fritas','Paella en la arena','Bocadillo de tortilla','Polo de hielo','Alguien comiendo con las manos llenas de arena'],
+  'Botella de agua','Fruta','Patatas fritas','Paella en la arena','Bocadillo de tortilla','Polo de hielo','Alguien comiendo con las manos llenas de arena',
+  'Alguien bebiendo un refresco','Galletas','Chuches','Melón','Bolsa de patatas'],
  cielo:['Avioneta con publicidad','Gaviota robando comida','Puesta de sol','Nube con forma de algo','Helicóptero','Viento que lo levanta todo',
-  'Sol','Nube','Gaviota','Avión','Parapente','Luna'],
+  'Sol','Nube','Gaviota','Avión','Parapente','Luna',
+  'Pájaro','Cielo azul'],
  frases:['«El agua está buenísima» (y está helada)','«Échate crema»','«Espera a hacer la digestión»','«¿Quién vigila las cosas?»','«Me he quemado»','«Una ola más y salimos»','«¿Dónde está la sombrilla?»','«Ya hay que irse»',
-  '«¿Vamos al agua?»','«Qué calor»','«Tengo arena en todos lados»','«Pásame la toalla»','«Ponte la camiseta»','«No te alejes»','«Un helado, porfa»']
+  '«¿Vamos al agua?»','«Qué calor»','«Tengo arena en todos lados»','«Pásame la toalla»','«Ponte la camiseta»','«No te alejes»','«Un helado, porfa»',
+  '«Vamos a comer»','«¿Me pasas el agua?»','«Qué bien se está»','«Mira esa ola»','«Me voy a dar un baño»']
  }
 },
 oficina:{
@@ -177,17 +207,23 @@ oficina:{
  cats:{reuniones:['calendario','#2563eb'],tecnologia:['portatil','#0f766e'],cafe:['taza','#9a5b1e'],compis:['gente','#7c3aed'],correo:['correo','#be123c'],frases:['dice','#c2410c']},
  items:{
  reuniones:['Reunión que podría haber sido un correo','Alguien habla con el micro silenciado','«¿Se ve mi pantalla?»','La reunión empieza tarde','La reunión se alarga','Alguien con la cámara apagada','Sale un perro o un gato en la videollamada','Alguien comparte la pantalla equivocada','Eco en la llamada','Silencio incómodo tras «¿Alguna pregunta?»','Se convoca otra reunión para hablar de esta','Alguien se conecta desde el coche','Sala ocupada sin reserva',
-  'Alguien llega tarde a la reunión','Alguien toma notas','Pizarra llena','Reunión de pie','Alguien come durante la videollamada','Fondo virtual raro','Se le congela la imagen a alguien','Alguien se sale de la reunión sin querer'],
+  'Alguien llega tarde a la reunión','Alguien toma notas','Pizarra llena','Reunión de pie','Alguien come durante la videollamada','Fondo virtual raro','Se le congela la imagen a alguien','Alguien se sale de la reunión sin querer',
+  'Alguien asiente con la cabeza','Alguien enseña una presentación','Alguien mira el reloj en la reunión','Reunión a primera hora'],
  tecnologia:['La impresora no funciona','Atasco de papel','Se cae el wifi','Alguien no encuentra su cargador','Actualización obligatoria en mal momento','Contraseña caducada','Alguien llama a informática','El proyector no detecta el portátil','El ordenador se reinicia solo','Pantalla con cuarenta pestañas abiertas','Alguien escribe con el Bloq Mayús puesto','Ratón sin pilas',
-  'Portátil','Alguien con dos pantallas','Teclado ruidoso','Cable que no llega','Se acaba la batería','Alguien imprime en color sin querer','Pantallazo azul','Alguien graba la reunión'],
+  'Portátil','Alguien con dos pantallas','Teclado ruidoso','Cable que no llega','Se acaba la batería','Alguien imprime en color sin querer','Pantallazo azul','Alguien graba la reunión',
+  'Ratón inalámbrico','Cascos con micro','Móvil en la mesa','Cargador enchufado','Notificación sonando','Impresora','Webcam tapada'],
  cafe:['Cola en la máquina de café','Cola para el microondas','Olor a pescado en el microondas','Alguien trae dulces','Tarta de cumpleaños','Se acaba el café','Taza sin fregar en el fregadero','Alguien usa tu taza','Algo misterioso en la nevera','Alguien vuelve con un café enorme','Táper con nombre y amenaza',
-  'Café','Botella de agua','Fruta en la mesa','Galletas de alguien','Microondas pitando','Té','Alguien con dos cafés a la vez','Tarta de alguien que no conoces'],
+  'Café','Botella de agua','Fruta en la mesa','Galletas de alguien','Microondas pitando','Té','Alguien con dos cafés a la vez','Tarta de alguien que no conoces',
+  'Botella reutilizable','Alguien se prepara una infusión','Cápsulas de café','Azucarillos','Alguien merendando'],
  compis:['Alguien llega con prisas','Compañero con cascos que no oye nada','Pelea por el aire acondicionado','Alguien con chaqueta en agosto','Planta medio muerta','Alguien habla por teléfono muy alto','Alguien come en su mesa','Persona nueva buscando el baño','Silla que chirría','Alguien se estira en la silla','Alguien bosteza en una reunión','Compi que se va justo a su hora',
-  'Alguien con cascos','Alguien con sudadera','Planta en la mesa','Foto familiar en la mesa','Alguien que trae a su perro','Alguien haciendo estiramientos','Mesa súper ordenada','Mesa llena de papeles','Pósits por todas partes','Bici o patinete dentro de la oficina'],
+  'Alguien con cascos','Alguien con sudadera','Planta en la mesa','Foto familiar en la mesa','Alguien que trae a su perro','Alguien haciendo estiramientos','Mesa súper ordenada','Mesa llena de papeles','Pósits por todas partes','Bici o patinete dentro de la oficina',
+  'Alguien con gafas','Alguien con chaqueta','Alguien hablando bajito','Alguien que llega en bici','Alguien que se va a comer'],
  correo:['Alguien pulsa «Responder a todos»','Correo sin el adjunto','«Te reenvío el correo»','Mensaje que solo dice «¿Tienes un minuto?»','Alguien te escribe teniéndote al lado','Correo enviado el viernes por la tarde','Respuesta automática de vacaciones','Chat con 40 mensajes sin leer','Asunto «URGENTE» en mayúsculas','Alguien contesta solo con un pulgar',
-  'Correo con un emoji','Correo que empieza «Espero que estés bien»','Aviso del calendario','Alguien firma «Saludos cordiales»','Encuesta interna','Correo de hace un año sin contestar'],
+  'Correo con un emoji','Correo que empieza «Espero que estés bien»','Aviso del calendario','Alguien firma «Saludos cordiales»','Encuesta interna','Correo de hace un año sin contestar',
+  'Correo nuevo','Correo de otro departamento','Alguien marca todo como leído','Mensaje de buenos días en el chat'],
  frases:['«Lo hablamos luego»','«Te pongo en copia»','«Vamos a darle una vuelta»','«¿Lo tienes para ayer?»','«Esto es un quick win»','«Ponemos una reunión»','«Hay que alinearse»','«Ya es casi viernes»','«¿Quién se ha comido mi yogur?»','«Lo vemos la semana que viene»','«Llevo toda la mañana de reuniones»','«¿Me oís? ¿Me oís ahora?»',
-  '«Buenos días»','«¿Comemos?»','«¡Qué frío hace aquí!»','«Te lo mando por correo»','«Lo apunto»','«Se me ha olvidado»','«¿Esto quién lo lleva?»','«Vuelvo en cinco minutos»']
+  '«Buenos días»','«¿Comemos?»','«¡Qué frío hace aquí!»','«Te lo mando por correo»','«Lo apunto»','«Se me ha olvidado»','«¿Esto quién lo lleva?»','«Vuelvo en cinco minutos»',
+  '«¿Qué tal el finde?»','«Hasta mañana»','«¿Tienes un boli?»','«Ahora te miro»','«Qué hambre»','«Un segundo»']
  }
 }
 };
@@ -199,6 +235,7 @@ oficina:{
 //  curso (sep–jun, hay colegio), navidad (dic–ene), nonavidad (feb–nov).
 // El tiempo que hace (lluvia, sol…) no se sabe: para eso está «Cambiar casilla».
 MODES.calle.when={
+ 'Mariposa':'calor dia','Pájaro en un árbol':'dia','Gorrión':'dia','Alguien regando las plantas del balcón':'dia','Cartero':'dia','Barrendero':'dia','Niño con mochila':'curso dia','Vestido de flores':'calor','Pantalón corto':'calor','Jersey de lana':'frio','Guantes':'invierno','Gorro de lana':'invierno','Abrigo largo':'frio','Árbol sin hojas':'invierno','Hojas secas en el suelo':'frio','Cielo azul':'dia','Estela de avión':'dia','Luna':'noche','Estrella':'noche','Farola encendida':'noche','Pájaros volando':'dia','Grúa de obra':'dia','Andamio':'dia','Obra en la acera':'dia','Parque infantil':'dia','Heladería':'calor','Pastelería':'dia','Panadería':'dia','Peluquería':'dia','Estanco':'dia','Alguien con un café en una terraza':'dia',
  'Gato en una ventana':'dia','Gato tomando el sol':'dia','Cotorra o loro en un árbol':'dia','Perro con ropa':'frio','Perro con gafas o botas':'frio',
  'Niño con globo':'dia','Niño en patinete':'dia','Turista con mapa':'dia','Grupo con guía y banderita':'dia','Novios haciéndose fotos de boda':'dia',
  'Alguien leyendo el periódico de papel':'dia','Señora con carro de la compra':'dia','Abuelos de la mano':'dia','Uniforme de colegio':'curso dia',
@@ -211,6 +248,7 @@ MODES.calle.when={
  'Frutería':'dia','Puesto de fruta en la calle':'dia','Estatua humana':'dia','Alguien paseando a un conejo':'dia'
 };
 MODES.coche.when={
+ 'Campo arado':'dia','Pinos':'dia','Casa de campo':'dia','Campo verde':'dia','Granja':'dia','Pueblo a lo lejos':'dia','Iglesia con campanario':'dia','Gallinas':'dia','Torre de alta tensión':'dia','«Abre la ventanilla»':'calor',
  '«Pon el aire»':'calor','«Mira qué vistas»':'dia','Toro gigante en una colina':'dia','Carretera recta hasta el horizonte':'dia','Puente sobre un río':'dia',
  'Carretera de montaña con curvas':'dia','Tractor':'dia','Coche de boda':'dia','Coche con bicis en el techo':'dia','Avioneta fumigando':'calor dia',
  'Vacas':'dia','Ovejas':'dia','Caballos':'dia','Molinos de viento':'dia','Castillo':'dia','Campo de girasoles':'verano dia','Embalse':'dia','Nieve en las montañas':'frio dia',
@@ -220,9 +258,11 @@ MODES.coche.when={
  'Peregrinos andando':'dia','Rebaño cruzando la carretera':'dia','Coche con adornos de Navidad fuera de temporada':'nonavidad'
 };
 MODES.aeropuerto.when={
+ 'Alguien en chanclas':'calor','Alguien con gafas de sol':'dia',
  'Nubes por la ventanilla':'dia','Arcoíris desde el avión':'dia','Gafas de sol dentro de la terminal':'dia'
 };
 MODES.playa.when={
+ 'Niño con manguitos':'calor','Alguien tomando el sol':'calor dia','Gente en el agua':'calor','Alguien mojándose los pies':'calor','Sombrilla':'calor','Melón':'verano','«Me voy a dar un baño»':'calor','Cielo azul':'dia','Gafas de sol':'dia','Huella en la arena':'dia',
  'Alguien rojo como una gamba':'calor','Bañador muy pequeño':'calor','Alguien enterrado en la arena':'calor','Socorrista silbando':'verano','Alguien nadando':'calor',
  'Alguien echándose crema':'calor','Alguien con aletas por la arena':'calor','Alguien que llega a las ocho de la mañana a coger sitio':'verano','Gente jugando a las palas':'dia',
  'Bandera amarilla':'verano','Bandera roja':'verano','Medusa':'verano','Ola que moja una toalla':'calor','Alguien en paddle surf':'calor dia','Moto de agua':'calor dia',
