@@ -163,11 +163,12 @@ function toast(t,share){
 $('toastBtn').onclick=()=>{$('toast').classList.remove('show');openImg('linea')};
 
 // ---------- Cambiar casilla ----------
-// Para lo que no se puede prever (llueve, no hay autobuses en el pueblo…): unas pocas por cartón.
+// Para lo que no se puede prever (llueve, no hay autobuses en el pueblo…): una de cada cinco casillas,
+// redondeando (2 en el 3×3, 3 en el 4×4, 5 en el 5×5).
 // El cambio sale igual para el mismo cartón, así que si en una carrera todos cambian la misma casilla,
 // siguen teniendo el mismo cartón.
 let cambiando=false,recien=-1;
-const maxCambios=()=>S.size===3?2:3;
+const maxCambios=()=>Math.round(slots(S.size)/5);
 function renderCambio(){
  const b=$('cambiar'),left=maxCambios()-(S.swaps||0);
  b.hidden=S.bingo;b.disabled=left<=0&&!cambiando;

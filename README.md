@@ -20,7 +20,7 @@ Juego de bingo para jugar con los tuyos. Al abrirlo eliges el juego: **callejero
 
 - Las casillas y los textos de cada juego están en `modes.js`. Para añadir uno nuevo, copia un bloque, cámbiale la clave y dale estilo en `styles.css` con `[data-mode=clave]`.
 - Las casillas que solo valen en una época o a una hora (castañas, luna de día…) se etiquetan al final de `modes.js` (`when`). No salen en partidas creadas en otro momento. El mes y si es de día o de noche van escondidos en el código de la partida, así que quien se une más tarde tiene el mismo cartón.
-- «Cambiar casilla» deja cambiar 3 casillas por cartón (2 en el 3×3), para lo que no se puede prever, como la lluvia. Cada cambio se registra en las estadísticas (`casilla_cambiada`): así se ve qué casillas cuestan más.
+- «Cambiar casilla» deja cambiar una de cada cinco casillas del cartón: 2 en el 3×3, 3 en el 4×4 y 5 en el 5×5, para lo que no se puede prever, como la lluvia. Cada cambio se registra en las estadísticas (`casilla_cambiada`): así se ve qué casillas cuestan más.
 - Al compartir, el enlace lleva el juego y la partida. Sin nombre, todos tienen el mismo cartón (carrera); si cada uno pone su nombre, cada uno tiene un cartón distinto.
 - La antigua dirección `/navidad/` redirige al juego de Navidad.
 
