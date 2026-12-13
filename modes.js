@@ -191,3 +191,46 @@ oficina:{
  }
 }
 };
+
+// Casillas que solo tienen sentido en ciertas épocas o a ciertas horas. Al crear una partida,
+// las que no encajan con el mes y la hora de ese momento no salen en el cartón (ver CUANDO en app.js).
+// Se escriben las etiquetas separadas por espacios y tienen que cumplirse todas:
+//  dia, noche · invierno (nov–mar), frio (oct–abr), primavera (mar–may), calor (may–oct), verano (jun–sep),
+//  curso (sep–jun, hay colegio), navidad (dic–ene), nonavidad (feb–nov).
+// El tiempo que hace (lluvia, sol…) no se sabe: para eso está «Cambiar casilla».
+MODES.calle.when={
+ 'Gato en una ventana':'dia','Gato tomando el sol':'dia','Cotorra o loro en un árbol':'dia','Perro con ropa':'frio','Perro con gafas o botas':'frio',
+ 'Niño con globo':'dia','Niño en patinete':'dia','Turista con mapa':'dia','Grupo con guía y banderita':'dia','Novios haciéndose fotos de boda':'dia',
+ 'Alguien leyendo el periódico de papel':'dia','Señora con carro de la compra':'dia','Abuelos de la mano':'dia','Uniforme de colegio':'curso dia',
+ 'Calcetines con sandalias':'calor','Abrigo de pelo':'invierno','Bufanda':'frio','Botas de agua':'frio','Gafas de sol en la cabeza':'dia','Gafas de sol con forma de corazón':'dia',
+ 'Descapotable':'calor','Furgoneta de helados':'verano dia','Autobús turístico':'dia','Bici con cesta':'dia','Bici tándem':'dia','Carro de caballos':'dia',
+ 'Alguien leyendo en un banco':'dia','Ropa tendida en un balcón':'dia','Terraza llena':'calor','Kiosco':'dia','Cola en una tienda':'dia','Cartel con faltas':'dia','Figura de un gato en un balcón':'dia',
+ 'Nube con forma de algo':'dia','Árbol en flor':'primavera dia','Luna de día':'dia','Pájaro en un cable':'dia','Sol':'dia','Dron':'dia','Globo escapado en el cielo':'dia',
+ 'Bandada de pájaros':'dia','Dos estelas de avión cruzadas':'dia','Hoja gigante':'frio',
+ 'Alguien con helado':'calor','Puesto de castañas':'invierno','Alguien con barra de pan':'dia','Bolsa de la panadería':'dia','Café para llevar':'dia','Churrería':'dia',
+ 'Frutería':'dia','Puesto de fruta en la calle':'dia','Estatua humana':'dia','Alguien paseando a un conejo':'dia'
+};
+MODES.coche.when={
+ '«Pon el aire»':'calor','«Mira qué vistas»':'dia','Toro gigante en una colina':'dia','Carretera recta hasta el horizonte':'dia','Puente sobre un río':'dia',
+ 'Carretera de montaña con curvas':'dia','Tractor':'dia','Coche de boda':'dia','Coche con bicis en el techo':'dia','Avioneta fumigando':'calor dia',
+ 'Vacas':'dia','Ovejas':'dia','Caballos':'dia','Molinos de viento':'dia','Castillo':'dia','Campo de girasoles':'verano dia','Embalse':'dia','Nieve en las montañas':'frio dia',
+ 'Arcoíris':'dia','Nido de cigüeña':'dia','Olivos hasta donde alcanza la vista':'dia','Viñedos':'dia','Mar a lo lejos':'dia','Árboles':'dia','Río':'dia','Montaña':'dia',
+ 'Casa abandonada':'dia','Pueblo en lo alto de un cerro':'dia','Ermita':'dia','Burro':'dia','Cabra en una roca':'dia','Placas solares':'dia','Casa construida a medias':'dia',
+ 'Foto en un mirador':'dia','Persona haciendo autostop':'dia','Animal en el arcén':'dia','Alguien saluda desde otro coche':'dia','Ciclistas en grupo':'dia',
+ 'Peregrinos andando':'dia','Rebaño cruzando la carretera':'dia','Coche con adornos de Navidad fuera de temporada':'nonavidad'
+};
+MODES.aeropuerto.when={
+ 'Nubes por la ventanilla':'dia','Arcoíris desde el avión':'dia','Gafas de sol dentro de la terminal':'dia'
+};
+MODES.playa.when={
+ 'Alguien rojo como una gamba':'calor','Bañador muy pequeño':'calor','Alguien enterrado en la arena':'calor','Socorrista silbando':'verano','Alguien nadando':'calor',
+ 'Alguien echándose crema':'calor','Alguien con aletas por la arena':'calor','Alguien que llega a las ocho de la mañana a coger sitio':'verano','Gente jugando a las palas':'dia',
+ 'Bandera amarilla':'verano','Bandera roja':'verano','Medusa':'verano','Ola que moja una toalla':'calor','Alguien en paddle surf':'calor dia','Moto de agua':'calor dia',
+ 'Alguien con gafas de buceo':'calor','Alguien que no se mete porque está fría':'calor','Flotador que se lleva el viento':'calor','Alguien en kayak':'dia','Barco pirata turístico':'verano dia',
+ 'Sombrilla volando':'calor','Flotador con forma de animal':'calor','Hamaca de alquiler':'verano','Crema solar':'calor','Tienda de campaña de playa':'calor','Ducha de la playa':'verano',
+ 'Bandera de un país en la sombrilla':'calor','Vendedor de cocos o mojitos':'verano','Helado derritiéndose':'calor','Chiringuito lleno':'calor','Polo de hielo':'calor','Sandía':'verano',
+ 'Avioneta con publicidad':'verano dia','Sol':'dia','Parapente':'dia','Helicóptero':'dia',
+ '«El agua está buenísima» (y está helada)':'calor','«Échate crema»':'calor','«Me he quemado»':'calor','«Espera a hacer la digestión»':'calor','«Una ola más y salimos»':'calor',
+ '«¿Dónde está la sombrilla?»':'calor','«¿Vamos al agua?»':'calor','«Qué calor»':'calor','«Ponte la camiseta»':'calor','«Un helado, porfa»':'calor'
+};
+MODES.oficina.when={'Alguien con chaqueta en agosto':'verano'};

@@ -22,7 +22,7 @@ const grid=$('grid');
 // P: preferencias y una partida por juego, para poder cambiar de juego sin perder la otra.
 let P={mode:'',name:'',games:{}};
 let M=null,S=null; // juego actual y su partida
-const fresh=()=>({size:4,type:'serie',code:'',marks:[],cells:[],custom:'',start:0,lines:0,lineSung:false,bingo:false,end:0});
+const fresh=()=>({size:4,type:'serie',code:'',marks:[],cells:[],custom:'',start:0,lines:0,lineSung:false,bingo:false,end:0,swaps:0,out:[]});
 
 function load(){
  try{const v=JSON.parse(localStorage.getItem('bingo')||'null');if(v&&v.games){P=Object.assign(P,v);return}}catch(e){}
@@ -39,11 +39,26 @@ const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function customList(){return[...new Set(S.custom.split('\n').map(x=>x.trim()).filter(Boolean))]}
 function slots(size){return size*size-(size===5?1:0)}
 function shuffle(p,r){for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}return p}
+// ---------- Cuándo se juega ----------
+// Cada partida tiene un momento (mes y si es de día o de noche) para no poner en el cartón cosas
+// imposibles: castañas en agosto, luna de día a medianoche… El momento va escondido en el propio
+// código: al crear una partida se prueban códigos hasta dar con uno que corresponda al momento actual.
+// Así quien se une, con el enlace o tecleando el código, saca el mismo momento y el mismo cartón,
+// aunque entre horas después. Las etiquetas de cada casilla están en modes.js (when).
+const AMANECE=[9,8,8,8,7,7,7,8,8,8,8,9],ANOCHECE=[18,19,20,21,21,22,22,21,20,19,18,18]; // hora aproximada en España, por mes
+const enMeses=(...l)=>m=>l.includes(m.mes);
+const CUANDO={dia:m=>m.dia,noche:m=>!m.dia,invierno:enMeses(11,12,1,2,3),frio:enMeses(10,11,12,1,2,3,4),primavera:enMeses(3,4,5),
+ calor:enMeses(5,6,7,8,9,10),verano:enMeses(6,7,8,9),curso:enMeses(9,10,11,12,1,2,3,4,5,6),navidad:enMeses(12,1),nonavidad:enMeses(2,3,4,5,6,7,8,9,10,11)};
+function momentoAhora(){const d=new Date(),m=d.getMonth(),h=d.getHours();return{mes:m+1,dia:h>=AMANECE[m]&&h<ANOCHECE[m]}}
+function momentoDe(code){const x=hash('momento|'+code)%24;return{mes:(x>>1)+1,dia:!(x&1)}}
+function encaja(t,mom){const w=M.when&&M.when[t];return!w||w.split(' ').every(e=>!CUANDO[e]||CUANDO[e](mom))}
+function allBase(){const l=[];for(const k in M.items)for(const t of M.items[k])l.push({t,c:k});return l}
 // Mismo juego + misma partida + mismo nombre = mismo cartón. Sin nombre, todos tienen el mismo.
 function build(code,size){
  const r=rng(hash(P.mode+'|'+code+'|'+size+'|'+norm(P.name)));
- const base=[];for(const k in M.items)for(const t of M.items[k])base.push({t,c:k});
- shuffle(base,r);
+ // Primero las casillas que encajan con el momento; las demás solo si faltan para llenar el cartón
+ const mom=momentoDe(code),all=allBase();
+ const base=shuffle(all.filter(x=>encaja(x.t,mom)),r).concat(shuffle(all.filter(x=>!encaja(x.t,mom)),r));
  const n=slots(size);
  let cells;
  if(S.type==='mine'){
@@ -54,11 +69,13 @@ function build(code,size){
  if(size===5)cells.splice(12,0,{t:M.free,c:'free'});
  return cells;
 }
-function newCode(){let s='';for(let i=0;i<4;i++)s+=ALPH[Math.floor(Math.random()*ALPH.length)];return s}
+function code4(){let s='';for(let i=0;i<4;i++)s+=ALPH[Math.floor(Math.random()*ALPH.length)];return s}
+function newCode(){const a=momentoAhora();let s;for(let k=0;k<3000;k++){s=code4();const b=momentoDe(s);if(b.mes===a.mes&&b.dia===a.dia)break}return s}
 function startGame(code,size){
  S.size=size;S.code=code;S.cells=build(code,size);
  stat('partida_empezada',{juego:P.mode,tamano:size+'x'+size,tipo:S.type==='mine'?'personalizado':'de serie',con_nombre:!!P.name});
  S.marks=S.cells.map(c=>c.c==='free');S.start=Date.now();S.lines=0;S.lineSung=false;S.bingo=false;S.end=0;
+ S.swaps=0;S.out=[];cambiando=false;
  save();render();
 }
 function linesDone(){
@@ -73,10 +90,11 @@ function render(){
  const n=S.size;
  grid.className='grid g'+n;grid.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
  const done=linesDone(),win=new Set(done.flat());
+ grid.classList.toggle('swapping',cambiando);
  grid.innerHTML=S.cells.map((c,i)=>{
   if(c.c==='free')return`<div class="cell free on" aria-label="Casilla libre"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="t">${esc(c.t)}</span></div>`;
   const[ic,col]=cat(c.c);
-  return`<button class="cell${S.marks[i]?' on':''}${win.has(i)?' win':''}" data-i="${i}" aria-pressed="${S.marks[i]}" style="--c:${col}"><svg class="ic" aria-hidden="true"><use href="#i-${ic}"/></svg><span class="t">${esc(c.t)}</span><i class="stamp"></i></button>`;
+  return`<button class="cell${S.marks[i]?' on':''}${win.has(i)?' win':''}${i===recien?' nueva':''}" data-i="${i}" aria-pressed="${S.marks[i]}" style="--c:${col}"><svg class="ic" aria-hidden="true"><use href="#i-${ic}"/></svg><span class="t">${esc(c.t)}</span><i class="stamp"></i></button>`;
  }).join('');
  document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.size===n));
  document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===S.type));
@@ -88,6 +106,7 @@ function render(){
  $('meter').style.width=(mk/tot*100)+'%';
  // «Limpiar cartón» solo aparece cuando hay algo tachado
  $('limpiar').hidden=!S.marks.some((x,i)=>x&&S.cells[i].c!=='free');
+ renderCambio();recien=-1;
  tick();
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -123,7 +142,7 @@ function enter(mode,push){
  $('playT').textContent=M.play;$('playP').innerHTML=M.playText;
  $('customT').textContent=M.customTitle;$('customP').textContent=M.customText;$('custom').placeholder=M.customPh;
  $('rules').innerHTML=M.rules.map(r=>`<li>${esc(r)}</li>`).join('');
- $('custom').value=S.custom;$('name').value=P.name;$('msg').textContent='';$('customMsg').textContent='';
+ $('custom').value=S.custom;$('name').value=P.name;$('msg').textContent='';$('customMsg').textContent='';cambiando=false;
  if(push)history.pushState({g:mode},'',location.pathname+location.search);
  const broken=!Array.isArray(S.cells)||!S.cells.length||!Array.isArray(S.marks)||S.marks.length!==S.cells.length||!S.code;
  if(broken){S.type='serie';startGame(newCode(),[3,4,5].includes(S.size)?S.size:4)}
@@ -143,8 +162,45 @@ function toast(t,share){
 }
 $('toastBtn').onclick=()=>{$('toast').classList.remove('show');openImg('linea')};
 
+// ---------- Cambiar casilla ----------
+// Para lo que no se puede prever (llueve, no hay autobuses en el pueblo…): unas pocas por cartón.
+// El cambio sale igual para el mismo cartón, así que si en una carrera todos cambian la misma casilla,
+// siguen teniendo el mismo cartón.
+let cambiando=false,recien=-1;
+const maxCambios=()=>S.size===3?2:3;
+function renderCambio(){
+ const b=$('cambiar'),left=maxCambios()-(S.swaps||0);
+ b.hidden=S.bingo;b.disabled=left<=0&&!cambiando;
+ b.textContent=cambiando?'Cancelar cambio':left>0?'Cambiar casilla ('+left+')':'Sin cambios';
+ b.setAttribute('aria-pressed',cambiando);
+ $('cambioHint').hidden=!cambiando;
+}
+$('cambiar').onclick=()=>{
+ if(!cambiando&&maxCambios()-(S.swaps||0)<=0)return;
+ cambiando=!cambiando;render();
+ if(cambiando)$('cambioHint').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cambiando){cambiando=false;render()}});
+function cambiar(i){
+ const old=S.cells[i],mom=momentoDe(S.code),en=new Set(S.cells.map(c=>c.t)),fuera=new Set(S.out||[]);
+ const libre=x=>!en.has(x.t)&&!fuera.has(x.t);
+ // Mejor una del mismo tipo y que encaje con el momento; si no queda, cualquiera
+ let cand=old.c==='mio'?customList().map(t=>({t,c:'mio'})).filter(libre):(M.items[old.c]||[]).map(t=>({t,c:old.c})).filter(x=>libre(x)&&encaja(x.t,mom));
+ if(!cand.length)cand=allBase().filter(x=>libre(x)&&encaja(x.t,mom));
+ if(!cand.length)cand=allBase().filter(libre);
+ if(!cand.length){toast('No quedan casillas para cambiar');return}
+ const r=rng(hash(P.mode+'|'+S.code+'|'+S.size+'|'+norm(P.name)+'|cambio|'+old.t));
+ S.cells[i]=cand[Math.floor(r()*cand.length)];
+ S.out=[...(S.out||[]),old.t];S.swaps=(S.swaps||0)+1;cambiando=false;recien=i;
+ stat('casilla_cambiada',{juego:P.mode,tamano:S.size+'x'+S.size,casilla:old.c==='mio'?'(propia)':old.t,categoria:old.c});
+ save();render();
+ const left=maxCambios()-S.swaps;
+ toast('Casilla cambiada'+(left?'. Te queda'+(left>1?'n ':' ')+left:'. Ya no quedan más cambios'));
+}
+
 grid.addEventListener('click',e=>{
  const b=e.target.closest('button.cell');if(!b)return;
+ if(cambiando){if(S.marks[+b.dataset.i])toast('Esa ya está tachada: elige otra');else cambiar(+b.dataset.i);return}
  const i=+b.dataset.i;S.marks[i]=!S.marks[i];if(ses&&S.marks[i])ses.tachadas++;
  const before=S.lines,now=linesDone().length;S.lines=now;
  if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.isActive)try{navigator.vibrate(S.marks[i]?25:10)}catch(_){}
